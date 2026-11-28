@@ -61,7 +61,7 @@
     "@stll/typescript-config": "0.10.0",
     "@types/node": "^26.6.6",
     "bun-types": "1.4.4",
-    "fast-check": "^4.10.2",
+    "fast-check": "^4.11.0",
     "fast-luhn": "^2.0.2",
     "iban": "^0.0.14",
     "ibantools": "^4.5.4",
@@ -71,10 +71,10 @@
     "oxlint": "1.93.0",
     "oxlint-tsgolint": "7.0.2006",
     "rut.js": "^2.1.0",
-    "stdnum": "^1.16.0",
+    "stdnum": "^1.17.4",
     "tsdown": "0.23.7",
     "validate-polish": "^2.1.40",
-    "vite": "8.3.7"
+    "vite": "8.3.8"
   },
   "packageManager": "bun@1.4.4",
   "trustedDependencies": []
