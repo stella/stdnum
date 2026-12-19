@@ -90,6 +90,8 @@ jobs:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run check:toolchain
+      - name: Check generated Rust policy
+        uses: stella/tooling/.github/actions/check-rust-policy@a0b23324941650f523dcba72738493975dd6062a
       - run: bun run test:tooling
       - run: bun run lint
       - run: bun fmt --check
