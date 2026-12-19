@@ -92,6 +92,41 @@ try {
     ],
     { cwd: consumerRoot, stdio: "inherit" },
   );
+  const binary = process.platform === "win32" ? "consumer.exe" : "consumer";
+  writeFileSync(
+    join(consumerRoot, "consumer.ts"),
+    `
+      import { br } from "@stll/stdnum";
+      import cpf from "@stll/stdnum/br/cpf";
+      if (cpf !== br.cpf || !cpf.validate("390.533.447-05").valid) {
+        throw new Error("Compiled validator identity or binding failed");
+      }
+    `,
+  );
+  execFileSync(
+    "bun",
+    [
+      "build",
+      "--compile",
+      "--aot",
+      "--metafile=meta.json",
+      `--outfile=${binary}`,
+      "consumer.ts",
+    ],
+    { cwd: consumerRoot, stdio: "inherit" },
+  );
+  const metadata = readFileSync(join(consumerRoot, "meta.json"), "utf8");
+  const inputs = Object.keys(JSON.parse(metadata).inputs);
+  for (const key of [".", "./br/cpf"]) {
+    const target = manifest.exports[key].aot.slice(2);
+    if (!inputs.some((file) => file.endsWith(target))) {
+      throw new Error(`Compiled consumer omitted ${target}`);
+    }
+  }
+  execFileSync(join(consumerRoot, binary), [], {
+    cwd: consumerRoot,
+    stdio: "inherit",
+  });
   execFileSync(
     process.execPath,
     [

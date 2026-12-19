@@ -19,7 +19,8 @@ bun run rust:check     # lint and test the Rust implementation
 bun run codegen:check  # verify generated bindings, types, and README
 bun run typecheck      # bun check for root and binding code
 bun test               # test the TypeScript adapter
-bun run lint           # oxlint
+bun run lint           # shared lint rules
+bun lint --no-script --doctor -c oxlint.config.ts
 bun fmt
 ```
 
@@ -41,6 +42,11 @@ To refresh shared AI skills after cloning:
 git submodule update --init
 bun run sync-ai
 ```
+
+The native and WebAssembly smoke suites run the same fixtures under Bun and
+Node. Run `bun run smoke:native` after `bun run build` and `bun run smoke:wasm`
+after `bun run build:wasm`. Release version sync uses Bun to read and write the
+workspace Cargo manifest while preserving the generated policy header.
 
 ## Adding a new identifier
 
@@ -73,7 +79,7 @@ For security vulnerabilities, see
 
 ## TypeScript tooling
 
-Type checking uses `bun check --no-pretty --all --project=tsconfig.json` in the root and each package. Editors continue to use the TypeScript language service because Bun has no language server. Bun emits ESM bundles and declarations together. Preserve the conditional runtime import and generated validator subpaths.
+Type checking uses `bun check -i --no-pretty --all --project=tsconfig.json` in the root and each package. Editors continue to use the TypeScript language service because Bun has no language server. Bun emits ESM bundles and declarations together. Preserve the conditional runtime import and generated validator subpaths.
 
 ## Rust policy
 

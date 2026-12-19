@@ -737,6 +737,7 @@ __all__ = [
 };
 
 const conditionalExport = (output: string) => ({
+  aot: `./dist/${output}.aot.ts`,
   types: `./dist/${output}.d.ts`,
   import: `./dist/${output}.js`,
   default: `./dist/${output}.js`,

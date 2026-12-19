@@ -15,6 +15,7 @@ const result = await Bun.build({
   external: ["./index.cjs"],
   splitting: true,
   dts: true,
+  tsconfig: "tsconfig.build.json",
   sourcemap: "linked",
   plugins: [
     {
@@ -30,6 +31,9 @@ const result = await Bun.build({
     },
   ],
 });
+// Bun can omit typed bundles while still emitting JS and declarations.
+if (result.logs.length > 0)
+  throw new AggregateError(result.logs, "Library build diagnostics");
 const imports = new Set<string>();
 const scanner = new Bun.Transpiler({ loader: "js" });
 for (const artifact of result.outputs) {
