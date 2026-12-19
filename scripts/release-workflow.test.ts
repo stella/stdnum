@@ -109,6 +109,45 @@ describe("release workflow semantics", () => {
     expect(job("pack-portable")).toContain('manifest.name !== "@stll/stdnum"');
   });
 
+  test("pack readers consume large inventories and manifests over stdin", () => {
+    const readers = [
+      ...workflow.matchAll(/(npm pack|tar -xOf)[^\n]*\| bun -e '([^']+)'/gu),
+    ];
+    expect(readers.map((match) => match[1])).toEqual([
+      "npm pack",
+      "npm pack",
+      "tar -xOf",
+      "npm pack",
+    ]);
+    const pack = {
+      name: "@stll/stdnum",
+      version: "1.2.3",
+      filename: "example.tgz",
+      files: [
+        "index.cjs",
+        "stella_stdnum_napi.node",
+        "native/stella_stdnum_wasm.js",
+        "native/stella_stdnum_wasm_bg.wasm",
+        ...Array.from(
+          { length: 8192 },
+          (_, index) => "dist/item-" + index + ".js",
+        ),
+      ].map((path) => ({ path })),
+    };
+    for (const [, command, script] of readers) {
+      if (!script) throw new Error("Missing pack reader");
+      const inventory = command === "npm pack";
+      const stdin = Buffer.from(JSON.stringify(inventory ? [pack] : pack));
+      expect(stdin.byteLength).toBeGreaterThan(128 * 1024);
+      const result = Bun.spawnSync([process.execPath, "-e", script], {
+        env: { EXPECTED_VERSION: pack.version },
+        stdin,
+      });
+      expect(result.exitCode, result.stderr.toString()).toBe(0);
+      expect(result.stdout.toString()).toBe(inventory ? pack.filename : "");
+    }
+  });
+
   test("PyPI publishing uses the release-policy runner", () => {
     expect(job("publish-pypi")).toContain("runs-on: ubuntu-latest");
   });
