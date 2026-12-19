@@ -13,7 +13,7 @@ jobs:
     if: github.repository == 'stella/stdnum'
     permissions:
       contents: read
-    uses: stella/.github/.github/workflows/quarantine-prune.yml@d6739b9402251cccdad379788bba6cf57d985ab9
+    uses: stella/.github/.github/workflows/quarantine-prune.yml@a4f213c17b1859653b66b5cecb061c02bc8ea656
     secrets:
       CHANGELOG_APP_ID: ${{ secrets.CHANGELOG_APP_ID }}
       CHANGELOG_APP_PRIVATE_KEY: ${{ secrets.CHANGELOG_APP_PRIVATE_KEY }}
