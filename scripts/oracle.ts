@@ -233,16 +233,11 @@ const bgEgnShape = validDateParts(1800, 2099).chain(({ year, month, day }) =>
 );
 
 const eeIkShape = validDateParts(1800, 2099).chain(({ year, month, day }) => {
-  const genderDigits =
-    year < 1900
-      ? fc.constantFrom(1, 2)
-      : year >= 2000
-        ? fc.constantFrom(5, 6)
-        : fc.constantFrom(3, 4);
-
+  // The leading pair advances by two each century, starting at 1/2 in 1800.
+  const firstDigit = 1 + 2 * Math.floor((year - 1800) / 100);
   return fc
     .tuple(
-      genderDigits,
+      fc.constantFrom(firstDigit, firstDigit + 1),
       fc.integer({ min: 0, max: 999 }),
       fc.integer({ min: 0, max: 9 }),
     )
