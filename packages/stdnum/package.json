@@ -947,9 +947,9 @@
     "access": "public"
   },
   "scripts": {
-    "build": "bun run build:js && node ../../scripts/build-native-node.mjs",
+    "build": "bun run build:js && bun ../../scripts/build-native-node.mjs",
     "build:js": "bun build-library.ts",
-    "typecheck": "bun check --no-pretty --all --project=tsconfig.json",
+    "typecheck": "bun check -i --no-pretty --all --project=tsconfig.json",
     "codegen:check": "bun ../../scripts/generate-public-surface.ts --check"
   },
   "optionalDependencies": {

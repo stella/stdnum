@@ -1,23 +1,15 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import process from "node:process";
-import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
-const ROOT = fileURLToPath(new URL("../", import.meta.url));
+import { RUNTIME_MANIFESTS } from "./changeset-policy.ts";
+
+const ROOT = path.resolve(import.meta.dir, "..");
 const VERSION_PATTERN =
   /^[0-9]+\.[0-9]+\.[0-9]+(?:-(?:alpha|beta|rc)\.[0-9]+)?$/;
-const PUBLISHED_PACKAGES = [
-  "packages/stdnum/package.json",
-  "packages/stdnum-darwin-arm64/package.json",
-  "packages/stdnum-darwin-x64/package.json",
-  "packages/stdnum-linux-arm64-gnu/package.json",
-  "packages/stdnum-linux-x64-gnu/package.json",
-  "packages/stdnum-wasm/package.json",
-  "packages/stdnum-win32-x64-msvc/package.json",
-];
 const STANDALONE_CARGO_MANIFESTS = [
   "crates/stdnum-wasm-size-fixture/Cargo.toml",
 ];
@@ -26,7 +18,7 @@ const repoPath = (...segments) => path.join(ROOT, ...segments);
 const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, "utf8"));
 
 const FIXED_DEPENDENCIES = new Set(
-  PUBLISHED_PACKAGES.map((packageFile) => readJson(repoPath(packageFile)).name),
+  [...RUNTIME_MANIFESTS].map((file) => readJson(repoPath(file)).name),
 );
 
 const writeJson = (filePath, value) => {
@@ -65,45 +57,29 @@ const syncStandaloneCargoLocks = () => {
   }
 };
 
-const parseArgs = () => {
-  const [command, ...rest] = process.argv.slice(2);
-  const args = new Map();
+const cargoManifestPath = repoPath("Cargo.toml");
 
-  for (let index = 0; index < rest.length; index += 1) {
-    const token = rest[index];
-    if (token === "--version" || token === "--tag") {
-      const value = rest[index + 1];
-      if (value == null) {
-        throw new Error(`Missing value for ${token}`);
-      }
-      args.set(token.slice(2), value);
-      index += 1;
-      continue;
-    }
-    throw new Error(`Unknown argument: ${token}`);
+const readWorkspace = (source) => {
+  const document = Bun.TOML.parse(source);
+  if (typeof document.workspace?.package?.version !== "string") {
+    throw new Error("Missing workspace.package.version in Cargo.toml");
   }
-
-  return { command, args };
+  return document;
 };
 
-const expectedVersion = (args) => {
-  const tag = args.get("tag");
-  const version =
-    args.get("version") ??
-    (typeof tag === "string" ? tag.replace(/^v/, "") : readVersion());
-  if (!VERSION_PATTERN.test(version)) {
-    throw new Error(
-      `Expected 1.2.3, 1.2.3-rc.1, 1.2.3-beta.1, or 1.2.3-alpha.1; got '${version}'`,
-    );
-  }
-  return version;
+export const withCargoVersion = (source, version) => {
+  const document = readWorkspace(source);
+  document.workspace.package.version = version;
+  // The Rust policy generator records ownership in the leading comments.
+  const header = source.match(/^(?:[ \t]*(?:#[^\n]*)?\n)*/u)[0];
+  return header + Bun.TOML.stringify(document);
 };
 
 const syncVersion = (version) => {
-  const cargoManifestPath = repoPath("Cargo.toml");
-  const cargoManifest = fs.readFileSync(cargoManifestPath, "utf8");
+  const source = fs.readFileSync(cargoManifestPath, "utf8");
+  const cargo = withCargoVersion(source, version);
   writeVersion(version);
-  for (const packageFile of PUBLISHED_PACKAGES) {
+  for (const packageFile of RUNTIME_MANIFESTS) {
     const packageJsonPath = repoPath(packageFile);
     const manifest = readJson(packageJsonPath);
     manifest.version = version;
@@ -122,28 +98,19 @@ const syncVersion = (version) => {
     }
     writeJson(packageJsonPath, manifest);
   }
-  fs.writeFileSync(
-    cargoManifestPath,
-    cargoManifest.replace(
-      /(\[workspace\.package\][\s\S]*?\nversion = ")[^"]+("\n)/,
-      `$1${version}$2`,
-    ),
-  );
+  fs.writeFileSync(cargoManifestPath, cargo);
   syncStandaloneCargoLocks();
 };
 
 const checkVersion = (version) => {
-  const cargoManifestPath = repoPath("Cargo.toml");
-  const cargoManifest = fs.readFileSync(cargoManifestPath, "utf8");
-  const cargoVersion = cargoManifest.match(
-    /\[workspace\.package\][\s\S]*?\nversion = "([^"]+)"\n/,
-  )?.[1];
+  const cargoVersion = readWorkspace(fs.readFileSync(cargoManifestPath, "utf8"))
+    .workspace.package.version;
   const mismatches = [];
 
   if (readVersion() !== version) {
     mismatches.push(`${repoPath("VERSION")}: expected ${version}`);
   }
-  for (const packageFile of PUBLISHED_PACKAGES) {
+  for (const packageFile of RUNTIME_MANIFESTS) {
     const packageJsonPath = repoPath(packageFile);
     const manifest = readJson(packageJsonPath);
     if (manifest.version !== version) {
@@ -200,23 +167,31 @@ const checkVersion = (version) => {
 };
 
 const main = () => {
-  const { command, args } = parseArgs();
-
-  if (command !== "sync" && command !== "check") {
-    console.error(
-      "Usage: node scripts/version-sync.mjs <sync|check> [--version <semver>] [--tag <git-tag>]",
+  const [command, ...args] = Bun.argv.slice(2);
+  if (command !== "sync" && command !== "check" && command !== "changeset") {
+    throw new Error(
+      "Usage: bun scripts/version-sync.mjs <changeset|sync|check> [--version <semver> | --tag <git-tag>]",
     );
-    process.exit(1);
   }
-
-  const version = expectedVersion(args);
-
-  if (command === "sync") {
+  const { values } = parseArgs({
+    args,
+    options: { version: { type: "string" }, tag: { type: "string" } },
+  });
+  if (Object.keys(values).length > (command === "changeset" ? 0 : 1)) {
+    throw new Error("Specify a single version source");
+  }
+  const version =
+    command === "changeset"
+      ? readJson(repoPath("packages/stdnum/package.json")).version
+      : (values.version ?? values.tag?.replace(/^v/, "") ?? readVersion());
+  if (typeof version !== "string" || !VERSION_PATTERN.test(version)) {
+    throw new Error(`Invalid stdnum version '${version}'`);
+  }
+  if (command !== "check") {
     syncVersion(version);
     return;
   }
-
   checkVersion(version);
 };
 
-main();
+if (import.meta.main) main();

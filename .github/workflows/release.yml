@@ -150,7 +150,7 @@ jobs:
           rustup default 1.100.1
 
       - name: Build native addon
-        run: node scripts/build-native-node.mjs
+        run: bun scripts/build-native-node.mjs
 
       - name: Pack native sidecar
         id: pack

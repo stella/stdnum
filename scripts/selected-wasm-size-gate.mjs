@@ -1,9 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { stat } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const root = join(import.meta.dir, "..");
 const fixtureManifest = join(
   root,
   "crates/stdnum-wasm-size-fixture/Cargo.toml",

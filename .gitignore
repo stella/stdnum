@@ -1,4 +1,5 @@
 node_modules/
+*.bun-check.tsbuildinfo
 __pycache__/
 *.pyc
 dist/

@@ -3,7 +3,7 @@ import { expect, test } from "bun:test";
 import rootPackage from "../package.json";
 import { jsonPath } from "./json-values";
 
-const bunTypecheck = "bun check --no-pretty --all --project=tsconfig.json";
+const bunTypecheck = "bun check -i --no-pretty --all --project=tsconfig.json";
 const packagePaths = rootPackage.workspaces.flatMap((pattern) => [
   ...new Bun.Glob(`${pattern}/package.json`).scanSync(),
 ]);

@@ -1,9 +1,8 @@
-import { execFileSync } from "node:child_process";
+import { $ } from "bun";
 import { copyFileSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+const repoRoot = join(import.meta.dir, "..");
 const packageRoot = join(repoRoot, "packages", "stdnum");
 const sourceNames = {
   darwin: "libstella_stdnum_napi.dylib",
@@ -15,14 +14,7 @@ if (sourceName === undefined) {
   throw new Error(`Unsupported native build platform: ${process.platform}`);
 }
 
-execFileSync(
-  "cargo",
-  ["build", "-p", "stella-stdnum-napi", "--release", "--locked"],
-  {
-    cwd: repoRoot,
-    stdio: "inherit",
-  },
-);
+await $`cargo build -p stella-stdnum-napi --release --locked`.cwd(repoRoot);
 const source = join(repoRoot, "target", "release", sourceName);
 if (!existsSync(source))
   throw new Error(`Native build output is missing: ${source}`);
