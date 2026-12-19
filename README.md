@@ -418,7 +418,7 @@ bun run rust:check
 bun run codegen:check
 bun run typecheck
 bun test
-bun run lint     # oxlint
+bun run lint     # Bun lint with type checking
 bun fmt
 ```
 

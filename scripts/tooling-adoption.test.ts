@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 
-import { library } from "@stll/oxlint-config";
+import { bunRules, bunTestRules, library } from "@stll/oxlint-config";
 import {
   portableSafetyPluginSpecifiers,
   portableSafetyRules,
@@ -15,11 +15,42 @@ const read = (path: string) =>
 
 const readJson = (path: string): unknown => JSON.parse(read(path));
 
+test("Bun lint reports native and plugin diagnostics together", () => {
+  const result = Bun.spawnSync(
+    [
+      process.execPath,
+      "lint",
+      "--no-script",
+      "-c",
+      "oxlint.config.ts",
+      "--format=json",
+      "--stdin",
+      "--stdin-filename=lint-probe.ts",
+    ],
+    {
+      stdin: Buffer.from(`
+        export const padding = " ".repeat(-1);
+        export const labels = { a: 1 } satisfies Partial<Record<"a" | "b", number>>;
+      `),
+    },
+  );
+  expect(result.exitCode, result.stderr.toString()).toBe(1);
+  const diagnostics = result.stdout.toString();
+  expect(diagnostics).toContain("no-negative-repeat-count");
+  expect(diagnostics).toContain("no-partial-record-satisfies");
+});
+
 test("uses shared library defaults and the complete portable safety pack", () => {
   expect(config).toEqual(
     library({
       jsPlugins: portableSafetyPluginSpecifiers,
-      rules: portableSafetyRules,
+      rules: { ...bunRules, ...portableSafetyRules },
+      overrides: [
+        {
+          files: ["**/*.{test,spec}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}"],
+          rules: { ...bunTestRules, ...portableSafetyRules },
+        },
+      ],
     }),
   );
   for (const override of config.overrides ?? []) {
