@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 import toolchain from "@stll/oxlint-config/toolchain.json";
 
-import { readJsonRecord, readJsonRecordField } from "./json-values";
+import { jsonPath, readJsonRecord, readJsonRecordField } from "./json-values";
 
 const workflow = readFileSync(
   new URL("../.github/workflows/ci.yml", import.meta.url),
@@ -35,9 +35,13 @@ test("replaces compiler-private Dylint with the pinned stable source checker", (
   const scripts = readPackageScripts();
   expect(scripts["rust:source-lint"]).toBe("cargo ci-stella-lint");
   expect(scripts["rust:check"]).toContain("bun run rust:source-lint");
-  const cargoConfig = readFileSync(".cargo/config.toml", "utf8");
-  expect(cargoConfig).toContain('ci-stella-lint = "stella-lint ."');
-  expect(cargoConfig).not.toContain("ci-dylint");
+  const cargoConfig = Bun.TOML.parse(
+    readFileSync(".cargo/config.toml", "utf8"),
+  );
+  expect(jsonPath(cargoConfig, "alias", "ci-stella-lint")).toBe(
+    "stella-lint .",
+  );
+  expect(jsonPath(cargoConfig, "alias", "ci-dylint")).toBeUndefined();
 });
 
 test("keeps Hawk on the shared Rust toolchain", () => {

@@ -74,3 +74,22 @@ For security vulnerabilities, see
 ## TypeScript tooling
 
 Type checking uses `bun check --no-pretty --all --project=tsconfig.json` in the root and each package. Editors continue to use the TypeScript language service because Bun has no language server. Bun emits ESM bundles and declarations together. Preserve the conditional runtime import and generated validator subpaths.
+
+## Rust policy
+
+Edit workspace members, dependencies and package metadata in Cargo manifests.
+Put policy exceptions and their reasons in `stll-rust-policy.json`. Generation
+replaces TOML comments, so record design notes here. Use a sibling checkout of
+`stella/tooling` at the commit pinned by `check-rust-policy` in the CI workflow.
+
+```sh
+(cd ../tooling && bun install --frozen-lockfile)
+bun ../tooling/packages/oxlint-config/src/rust-policy-cli.ts
+bun ../tooling/packages/oxlint-config/src/rust-policy-cli.ts --check
+```
+
+Commit the generated files together. CI checks for drift without rewriting them.
+
+Resolver 3 uses the workspace Rust minimum for dependency selection. The CI
+profile optimizes tests while retaining debug assertions and overflow checks.
+Run both `cargo ci-test` and `cargo ci-test-doc` because nextest omits doctests.
