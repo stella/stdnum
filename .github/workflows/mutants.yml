@@ -28,13 +28,13 @@ jobs:
 
       - name: Setup Rust
         run: |
-          rustup toolchain install 1.100.0 --profile minimal
-          rustup default 1.100.0
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
 
       - name: Install pinned Rust tools (checksum-verified)
         # nextest is the test runner used by cargo-mutants. taiki-e/install-action
         # verifies release checksums, unlike a raw `curl | tar`.
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
         with:
           tool: nextest@0.9.151,cargo-mutants@27.1.0
 
@@ -46,9 +46,9 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target/
-          key: ${{ runner.os }}-mutants-1.100.0-${{ hashFiles('Cargo.lock') }}
+          key: ${{ runner.os }}-mutants-1.100.1-${{ hashFiles('Cargo.lock') }}
           restore-keys: |
-            ${{ runner.os }}-mutants-1.100.0-
+            ${{ runner.os }}-mutants-1.100.1-
 
       - name: Run cargo-mutants
         # Scoped to the validation core (lib.rs). The fast unit cases
