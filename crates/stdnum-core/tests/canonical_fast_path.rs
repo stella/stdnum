@@ -165,12 +165,12 @@ fn canonical_validation_invariants() {
         "{id} canonical validation allocated bytes"
       );
 
-      let allocations = Region::new(GLOBAL);
+      let named_stats = Region::new(GLOBAL);
       let valid = validate_named_id(black_box(id), black_box(value));
-      let allocations = allocations.change();
+      let named_stats = named_stats.change();
       assert!(valid, "{id}");
       assert_eq!(
-        allocations.allocations, 0,
+        named_stats.allocations, 0,
         "{id} named validation allocated"
       );
 
@@ -264,13 +264,13 @@ fn hinted_validation_invariants() {
     assert!(valid, "expected a valid standalone wallet address");
 
     let hinted = Region::new(GLOBAL);
-    let valid = validate_id(
+    let hinted_valid = validate_id(
       "crypto.wallet",
       black_box(&text),
       Some("crypto-wallet-candidate"),
     );
     let hinted = hinted.change();
-    assert!(valid, "expected to extract the wallet address");
+    assert!(hinted_valid, "expected to extract the wallet address");
     assert_eq!(
       hinted.allocations, direct.allocations,
       "wallet extraction allocated"
