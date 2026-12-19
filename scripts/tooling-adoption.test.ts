@@ -53,7 +53,7 @@ test("uses shared library defaults and the complete portable safety pack", () =>
       ],
     }),
   );
-  for (const override of config.overrides ?? []) {
+  for (const override of config.overrides) {
     for (const [rule, severity] of Object.entries(portableSafetyRules)) {
       expect(override.rules?.[rule]).toBe(severity);
     }
@@ -126,7 +126,7 @@ test("updates each Ruby and PHP oracle dependency root", () => {
   for (const [ecosystem, manifest] of [
     ["bundler", "Gemfile"],
     ["composer", "composer.json"],
-  ]) {
+  ] as const) {
     const roots = [
       ...new Bun.Glob(`**/${manifest}`).scanSync({
         onlyFiles: true,
