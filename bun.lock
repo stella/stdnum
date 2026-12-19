@@ -28,44 +28,45 @@
     },
     "packages/stdnum": {
       "name": "@stll/stdnum",
-      "version": "2.3.2",
+      "version": "2.3.3",
       "optionalDependencies": {
-        "@stll/stdnum-darwin-arm64": "2.3.2",
-        "@stll/stdnum-darwin-x64": "2.3.2",
-        "@stll/stdnum-linux-arm64-gnu": "2.3.2",
-        "@stll/stdnum-linux-x64-gnu": "2.3.2",
-        "@stll/stdnum-wasm": "2.3.2",
-        "@stll/stdnum-win32-x64-msvc": "2.3.2",
+        "@stll/stdnum-darwin-arm64": "2.3.3",
+        "@stll/stdnum-darwin-x64": "2.3.3",
+        "@stll/stdnum-linux-arm64-gnu": "2.3.3",
+        "@stll/stdnum-linux-x64-gnu": "2.3.3",
+        "@stll/stdnum-wasm": "2.3.3",
+        "@stll/stdnum-win32-x64-msvc": "2.3.3",
       },
     },
     "packages/stdnum-darwin-arm64": {
       "name": "@stll/stdnum-darwin-arm64",
-      "version": "2.3.2",
+      "version": "2.3.3",
     },
     "packages/stdnum-darwin-x64": {
       "name": "@stll/stdnum-darwin-x64",
-      "version": "2.3.2",
+      "version": "2.3.3",
     },
     "packages/stdnum-linux-arm64-gnu": {
       "name": "@stll/stdnum-linux-arm64-gnu",
-      "version": "2.3.2",
+      "version": "2.3.3",
     },
     "packages/stdnum-linux-x64-gnu": {
       "name": "@stll/stdnum-linux-x64-gnu",
-      "version": "2.3.2",
+      "version": "2.3.3",
     },
     "packages/stdnum-wasm": {
       "name": "@stll/stdnum-wasm",
-      "version": "2.3.2",
+      "version": "2.3.3",
       "devDependencies": {
         "@stll/stdnum": "workspace:*",
       },
     },
     "packages/stdnum-win32-x64-msvc": {
       "name": "@stll/stdnum-win32-x64-msvc",
-      "version": "2.3.2",
+      "version": "2.3.3",
     },
   },
+  "trustedDependencies": [],
   "packages": {
     "@brazilian-utils/brazilian-utils": ["@brazilian-utils/brazilian-utils@2.5.0", "", {}, "sha512-rWXbTGN+8irKr5fe6/mtZ/vc/qoDBGIR57RzuwGZ90uV4/SxG00ehPo77RYviOhSzenKbYbEMDMyd8GHjmF6sg=="],
 
@@ -203,7 +204,7 @@
 
     "@oxc-parser/binding-win32-x64-msvc": ["@oxc-parser/binding-win32-x64-msvc@0.162.0", "", { "os": "win32", "cpu": "x64" }, "sha512-vSzAKruc1NWf6JFqxGIf41k+qh/0fuuYgCp4ZGMcHnuoJ8XeUqccImhbwcT777I6vZ/6gUzOj0VdmSf0PwclKg=="],
 
-    "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
+    "@oxc-project/types": ["@oxc-project/types@0.162.0", "", {}, "sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ=="],
 
     "@oxlint/plugins": ["@oxlint/plugins@1.93.0", "", {}, "sha512-bKWQI1g9jn8bWUZsvhbOLfgva576Fbp1KwoTNSUCMdT9tlTAvQS2JkifX1UrhPPdyN4GHvM20HhvIMqqU1yotQ=="],
 
@@ -405,6 +406,8 @@
 
     "yaml": ["yaml@2.9.1", "", { "bin": { "yaml": "bin.mjs" } }, "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw=="],
 
-    "oxc-parser/@oxc-project/types": ["@oxc-project/types@0.162.0", "", {}, "sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ=="],
+    "@rolldown/binding-wasm32-wasi/@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
+
+    "rolldown/@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
   }
 }
