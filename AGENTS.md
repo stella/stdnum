@@ -383,4 +383,4 @@ oxlint + oxfmt. Suppress a rule only with the rule name and a reason:
 
 ### TypeScript Tooling
 
-Use `bun run typecheck` for type checking in every checked project. Editors keep the TypeScript language service because Bun has no language server. tsdown emits declarations with the oxc generator (`dts: { generator: "oxc" }`), so exported values need explicit types; the public-surface generator writes them for generated modules.
+Use `bun run typecheck` for type checking in every checked project. Editors keep the TypeScript language service because Bun has no language server. Bun emits ESM bundles and declarations together. Preserve the conditional runtime import and generated validator subpaths.

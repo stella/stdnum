@@ -99,6 +99,16 @@ try {
       "--eval",
       `
         const stdnum = await import("@stll/stdnum");
+        const { default: registry } = await import("@stll/stdnum/registry.json", {
+          with: { type: "json" },
+        });
+        for (const { subpath, exportName, namespaceExport } of registry.validators) {
+          const root = namespaceExport === null ? stdnum : stdnum[namespaceExport];
+          const entry = await import("@stll/stdnum/" + subpath);
+          if (!entry.default || entry.default !== root[exportName]) {
+            throw new Error("packed validator identity differs for " + subpath);
+          }
+        }
         const cpf = await import("@stll/stdnum/br/cpf");
         if (!stdnum.br.cpf.validate("39053344705").valid) {
           throw new Error("packed root export failed");
