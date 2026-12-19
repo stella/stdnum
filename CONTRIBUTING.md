@@ -24,9 +24,9 @@ bun lint --no-script --doctor -c oxlint.config.ts
 bun fmt
 ```
 
-Bun reports type errors alongside type-aware lint for the checked projects. The
-standalone scripts also run type-aware lint. They sit outside the project
-configs and include smoke checks that require built packages.
+Bun reports type errors alongside type-aware lint for TypeScript, including
+standalone scripts. Standalone JavaScript modules use type-aware lint
+separately because the smoke tests load already-built packages.
 
 The AI command layout is:
 
