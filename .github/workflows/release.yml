@@ -334,7 +334,7 @@ jobs:
       id-token: write # Required only for PyPI trusted publishing.
     steps:
       - name: Prepare exact Python wheel set
-        uses: stella/.github/.github/actions/pypi-publish-hardened@42219c64320be8892db2d5d9a2426eb720ed855c
+        uses: stella/.github/.github/actions/pypi-publish-hardened@d6739b9402251cccdad379788bba6cf57d985ab9
         with:
           expected-version: ${{ needs.verify.outputs.version }}
           project-name: stella-stdnum
@@ -347,7 +347,7 @@ jobs:
           packages-dir: dist
           skip-existing: true
       - name: Verify published PyPI files
-        uses: stella/.github/.github/actions/pypi-publish-hardened/verify@42219c64320be8892db2d5d9a2426eb720ed855c
+        uses: stella/.github/.github/actions/pypi-publish-hardened/verify@d6739b9402251cccdad379788bba6cf57d985ab9
         with:
           expected-version: ${{ needs.verify.outputs.version }}
           project-name: stella-stdnum
@@ -356,7 +356,7 @@ jobs:
     name: Finalize release
     needs: [verify, pack-native, pack-portable, publish-pypi]
     if: github.ref == 'refs/heads/main' && (needs.verify.outputs.publish == 'true')
-    uses: stella/.github/.github/workflows/npm-version-finalize.yml@42219c64320be8892db2d5d9a2426eb720ed855c
+    uses: stella/.github/.github/workflows/npm-version-finalize.yml@d6739b9402251cccdad379788bba6cf57d985ab9
     with:
       package-files: |
         packages/stdnum/package.json
