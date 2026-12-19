@@ -28,8 +28,8 @@ const mimeTypes = {
 try {
   const tarballRoot = join(temporaryRoot, "tarballs");
   mkdirSync(tarballRoot);
-  const mainPack = pack(join(root, "packages/stdnum"), tarballRoot);
-  const wasmPack = pack(join(root, "packages/stdnum-wasm"), tarballRoot);
+  const mainPack = packLibrary("stdnum", tarballRoot);
+  const wasmPack = packLibrary("stdnum-wasm", tarballRoot);
 
   const dependencyRoot = join(temporaryRoot, "transitive-dependency");
   mkdirSync(dependencyRoot);
@@ -217,6 +217,24 @@ function compatibilityLogger() {
     warnOnce(message, options);
   };
   return logger;
+}
+
+function packLibrary(name, destination) {
+  const directory = join(root, "packages", name);
+  const packed = pack(directory, destination);
+  const files = new Set(packed.files.map(({ path }) => path));
+  const { exports } = JSON.parse(
+    readFileSync(join(directory, "package.json"), "utf8"),
+  );
+  for (const entry of Object.values(exports)) {
+    if (typeof entry === "string") continue;
+    for (const target of [entry.aot, entry.types, entry.import]) {
+      if (!files.has(target.slice(2))) {
+        throw new Error(`${name} tarball omitted ${target}`);
+      }
+    }
+  }
+  return packed;
 }
 
 function pack(directory, destination) {

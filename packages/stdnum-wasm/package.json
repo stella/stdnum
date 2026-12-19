@@ -16,8 +16,18 @@
   "type": "module",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "lib": [
+      "esnext",
+      "dom"
+    ]
+  },
   "exports": {
     ".": {
+      "aot": "./dist/index.aot.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
