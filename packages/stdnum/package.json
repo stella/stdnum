@@ -42,164 +42,164 @@
       "default": "./dist/types.js"
     },
     "./ad/nrt": {
-      "types": "./dist/ad/nrt.d.ts",
-      "import": "./dist/ad/nrt.js",
-      "default": "./dist/ad/nrt.js"
+      "types": "./dist/generated/ad/nrt.d.ts",
+      "import": "./dist/generated/ad/nrt.js",
+      "default": "./dist/generated/ad/nrt.js"
     },
     "./ae/eid": {
-      "types": "./dist/ae/eid.d.ts",
-      "import": "./dist/ae/eid.js",
-      "default": "./dist/ae/eid.js"
+      "types": "./dist/generated/ae/eid.d.ts",
+      "import": "./dist/generated/ae/eid.js",
+      "default": "./dist/generated/ae/eid.js"
     },
     "./ai/tin": {
-      "types": "./dist/ai/tin.d.ts",
-      "import": "./dist/ai/tin.js",
-      "default": "./dist/ai/tin.js"
+      "types": "./dist/generated/ai/tin.d.ts",
+      "import": "./dist/generated/ai/tin.js",
+      "default": "./dist/generated/ai/tin.js"
     },
     "./al/nipt": {
-      "types": "./dist/al/nipt.d.ts",
-      "import": "./dist/al/nipt.js",
-      "default": "./dist/al/nipt.js"
+      "types": "./dist/generated/al/nipt.d.ts",
+      "import": "./dist/generated/al/nipt.js",
+      "default": "./dist/generated/al/nipt.js"
     },
     "./am/tin": {
-      "types": "./dist/am/tin.d.ts",
-      "import": "./dist/am/tin.js",
-      "default": "./dist/am/tin.js"
+      "types": "./dist/generated/am/tin.d.ts",
+      "import": "./dist/generated/am/tin.js",
+      "default": "./dist/generated/am/tin.js"
     },
     "./ar/cbu": {
-      "types": "./dist/ar/cbu.d.ts",
-      "import": "./dist/ar/cbu.js",
-      "default": "./dist/ar/cbu.js"
+      "types": "./dist/generated/ar/cbu.d.ts",
+      "import": "./dist/generated/ar/cbu.js",
+      "default": "./dist/generated/ar/cbu.js"
     },
     "./ar/cuit": {
-      "types": "./dist/ar/cuit.d.ts",
-      "import": "./dist/ar/cuit.js",
-      "default": "./dist/ar/cuit.js"
+      "types": "./dist/generated/ar/cuit.d.ts",
+      "import": "./dist/generated/ar/cuit.js",
+      "default": "./dist/generated/ar/cuit.js"
     },
     "./ar/dni": {
-      "types": "./dist/ar/dni.d.ts",
-      "import": "./dist/ar/dni.js",
-      "default": "./dist/ar/dni.js"
+      "types": "./dist/generated/ar/dni.d.ts",
+      "import": "./dist/generated/ar/dni.js",
+      "default": "./dist/generated/ar/dni.js"
     },
     "./at/businessid": {
-      "types": "./dist/at/businessid.d.ts",
-      "import": "./dist/at/businessid.js",
-      "default": "./dist/at/businessid.js"
+      "types": "./dist/generated/at/businessid.d.ts",
+      "import": "./dist/generated/at/businessid.js",
+      "default": "./dist/generated/at/businessid.js"
     },
     "./at/tin": {
-      "types": "./dist/at/tin.d.ts",
-      "import": "./dist/at/tin.js",
-      "default": "./dist/at/tin.js"
+      "types": "./dist/generated/at/tin.d.ts",
+      "import": "./dist/generated/at/tin.js",
+      "default": "./dist/generated/at/tin.js"
     },
     "./at/uid": {
-      "types": "./dist/at/uid.d.ts",
-      "import": "./dist/at/uid.js",
-      "default": "./dist/at/uid.js"
+      "types": "./dist/generated/at/uid.d.ts",
+      "import": "./dist/generated/at/uid.js",
+      "default": "./dist/generated/at/uid.js"
     },
     "./at/vnr": {
-      "types": "./dist/at/vnr.d.ts",
-      "import": "./dist/at/vnr.js",
-      "default": "./dist/at/vnr.js"
+      "types": "./dist/generated/at/vnr.d.ts",
+      "import": "./dist/generated/at/vnr.js",
+      "default": "./dist/generated/at/vnr.js"
     },
     "./au/abn": {
-      "types": "./dist/au/abn.d.ts",
-      "import": "./dist/au/abn.js",
-      "default": "./dist/au/abn.js"
+      "types": "./dist/generated/au/abn.d.ts",
+      "import": "./dist/generated/au/abn.js",
+      "default": "./dist/generated/au/abn.js"
     },
     "./au/acn": {
-      "types": "./dist/au/acn.d.ts",
-      "import": "./dist/au/acn.js",
-      "default": "./dist/au/acn.js"
+      "types": "./dist/generated/au/acn.d.ts",
+      "import": "./dist/generated/au/acn.js",
+      "default": "./dist/generated/au/acn.js"
     },
     "./au/tfn": {
-      "types": "./dist/au/tfn.d.ts",
-      "import": "./dist/au/tfn.js",
-      "default": "./dist/au/tfn.js"
+      "types": "./dist/generated/au/tfn.d.ts",
+      "import": "./dist/generated/au/tfn.js",
+      "default": "./dist/generated/au/tfn.js"
     },
     "./az/voen": {
-      "types": "./dist/az/voen.d.ts",
-      "import": "./dist/az/voen.js",
-      "default": "./dist/az/voen.js"
+      "types": "./dist/generated/az/voen.d.ts",
+      "import": "./dist/generated/az/voen.js",
+      "default": "./dist/generated/az/voen.js"
     },
     "./ba/jmbg": {
-      "types": "./dist/ba/jmbg.d.ts",
-      "import": "./dist/ba/jmbg.js",
-      "default": "./dist/ba/jmbg.js"
+      "types": "./dist/generated/ba/jmbg.d.ts",
+      "import": "./dist/generated/ba/jmbg.js",
+      "default": "./dist/generated/ba/jmbg.js"
     },
     "./bd/nid": {
-      "types": "./dist/bd/nid.d.ts",
-      "import": "./dist/bd/nid.js",
-      "default": "./dist/bd/nid.js"
+      "types": "./dist/generated/bd/nid.d.ts",
+      "import": "./dist/generated/bd/nid.js",
+      "default": "./dist/generated/bd/nid.js"
     },
     "./be/bis": {
-      "types": "./dist/be/bis.d.ts",
-      "import": "./dist/be/bis.js",
-      "default": "./dist/be/bis.js"
+      "types": "./dist/generated/be/bis.d.ts",
+      "import": "./dist/generated/be/bis.js",
+      "default": "./dist/generated/be/bis.js"
     },
     "./be/nn": {
-      "types": "./dist/be/nn.d.ts",
-      "import": "./dist/be/nn.js",
-      "default": "./dist/be/nn.js"
+      "types": "./dist/generated/be/nn.d.ts",
+      "import": "./dist/generated/be/nn.js",
+      "default": "./dist/generated/be/nn.js"
     },
     "./be/vat": {
-      "types": "./dist/be/vat.d.ts",
-      "import": "./dist/be/vat.js",
-      "default": "./dist/be/vat.js"
+      "types": "./dist/generated/be/vat.d.ts",
+      "import": "./dist/generated/be/vat.js",
+      "default": "./dist/generated/be/vat.js"
     },
     "./bg/egn": {
-      "types": "./dist/bg/egn.d.ts",
-      "import": "./dist/bg/egn.js",
-      "default": "./dist/bg/egn.js"
+      "types": "./dist/generated/bg/egn.d.ts",
+      "import": "./dist/generated/bg/egn.js",
+      "default": "./dist/generated/bg/egn.js"
     },
     "./bg/pnf": {
-      "types": "./dist/bg/pnf.d.ts",
-      "import": "./dist/bg/pnf.js",
-      "default": "./dist/bg/pnf.js"
+      "types": "./dist/generated/bg/pnf.d.ts",
+      "import": "./dist/generated/bg/pnf.js",
+      "default": "./dist/generated/bg/pnf.js"
     },
     "./bg/vat": {
-      "types": "./dist/bg/vat.d.ts",
-      "import": "./dist/bg/vat.js",
-      "default": "./dist/bg/vat.js"
+      "types": "./dist/generated/bg/vat.d.ts",
+      "import": "./dist/generated/bg/vat.js",
+      "default": "./dist/generated/bg/vat.js"
     },
     "./bh/cpr": {
-      "types": "./dist/bh/cpr.d.ts",
-      "import": "./dist/bh/cpr.js",
-      "default": "./dist/bh/cpr.js"
+      "types": "./dist/generated/bh/cpr.d.ts",
+      "import": "./dist/generated/bh/cpr.js",
+      "default": "./dist/generated/bh/cpr.js"
     },
     "./bic": {
-      "types": "./dist/bic.d.ts",
-      "import": "./dist/bic.js",
-      "default": "./dist/bic.js"
+      "types": "./dist/generated/bic.d.ts",
+      "import": "./dist/generated/bic.js",
+      "default": "./dist/generated/bic.js"
     },
     "./br/cnpj": {
-      "types": "./dist/br/cnpj.d.ts",
-      "import": "./dist/br/cnpj.js",
-      "default": "./dist/br/cnpj.js"
+      "types": "./dist/generated/br/cnpj.d.ts",
+      "import": "./dist/generated/br/cnpj.js",
+      "default": "./dist/generated/br/cnpj.js"
     },
     "./br/cpf": {
-      "types": "./dist/br/cpf.d.ts",
-      "import": "./dist/br/cpf.js",
-      "default": "./dist/br/cpf.js"
+      "types": "./dist/generated/br/cpf.d.ts",
+      "import": "./dist/generated/br/cpf.js",
+      "default": "./dist/generated/br/cpf.js"
     },
     "./by/unp": {
-      "types": "./dist/by/unp.d.ts",
-      "import": "./dist/by/unp.js",
-      "default": "./dist/by/unp.js"
+      "types": "./dist/generated/by/unp.d.ts",
+      "import": "./dist/generated/by/unp.js",
+      "default": "./dist/generated/by/unp.js"
     },
     "./bz/tin": {
-      "types": "./dist/bz/tin.d.ts",
-      "import": "./dist/bz/tin.js",
-      "default": "./dist/bz/tin.js"
+      "types": "./dist/generated/bz/tin.d.ts",
+      "import": "./dist/generated/bz/tin.js",
+      "default": "./dist/generated/bz/tin.js"
     },
     "./ca/bn": {
-      "types": "./dist/ca/bn.d.ts",
-      "import": "./dist/ca/bn.js",
-      "default": "./dist/ca/bn.js"
+      "types": "./dist/generated/ca/bn.d.ts",
+      "import": "./dist/generated/ca/bn.js",
+      "default": "./dist/generated/ca/bn.js"
     },
     "./ca/sin": {
-      "types": "./dist/ca/sin.d.ts",
-      "import": "./dist/ca/sin.js",
-      "default": "./dist/ca/sin.js"
+      "types": "./dist/generated/ca/sin.d.ts",
+      "import": "./dist/generated/ca/sin.js",
+      "default": "./dist/generated/ca/sin.js"
     },
     "./catalog": {
       "types": "./dist/catalog.d.ts",
@@ -207,504 +207,504 @@
       "default": "./dist/catalog.js"
     },
     "./ch/ssn": {
-      "types": "./dist/ch/ssn.d.ts",
-      "import": "./dist/ch/ssn.js",
-      "default": "./dist/ch/ssn.js"
+      "types": "./dist/generated/ch/ssn.d.ts",
+      "import": "./dist/generated/ch/ssn.js",
+      "default": "./dist/generated/ch/ssn.js"
     },
     "./ch/uid": {
-      "types": "./dist/ch/uid.d.ts",
-      "import": "./dist/ch/uid.js",
-      "default": "./dist/ch/uid.js"
+      "types": "./dist/generated/ch/uid.d.ts",
+      "import": "./dist/generated/ch/uid.js",
+      "default": "./dist/generated/ch/uid.js"
     },
     "./ch/vat": {
-      "types": "./dist/ch/vat.d.ts",
-      "import": "./dist/ch/vat.js",
-      "default": "./dist/ch/vat.js"
+      "types": "./dist/generated/ch/vat.d.ts",
+      "import": "./dist/generated/ch/vat.js",
+      "default": "./dist/generated/ch/vat.js"
     },
     "./cl/rut": {
-      "types": "./dist/cl/rut.d.ts",
-      "import": "./dist/cl/rut.js",
-      "default": "./dist/cl/rut.js"
+      "types": "./dist/generated/cl/rut.d.ts",
+      "import": "./dist/generated/cl/rut.js",
+      "default": "./dist/generated/cl/rut.js"
     },
     "./cn/ric": {
-      "types": "./dist/cn/ric.d.ts",
-      "import": "./dist/cn/ric.js",
-      "default": "./dist/cn/ric.js"
+      "types": "./dist/generated/cn/ric.d.ts",
+      "import": "./dist/generated/cn/ric.js",
+      "default": "./dist/generated/cn/ric.js"
     },
     "./cn/uscc": {
-      "types": "./dist/cn/uscc.d.ts",
-      "import": "./dist/cn/uscc.js",
-      "default": "./dist/cn/uscc.js"
+      "types": "./dist/generated/cn/uscc.d.ts",
+      "import": "./dist/generated/cn/uscc.js",
+      "default": "./dist/generated/cn/uscc.js"
     },
     "./co/nit": {
-      "types": "./dist/co/nit.d.ts",
-      "import": "./dist/co/nit.js",
-      "default": "./dist/co/nit.js"
+      "types": "./dist/generated/co/nit.d.ts",
+      "import": "./dist/generated/co/nit.js",
+      "default": "./dist/generated/co/nit.js"
     },
     "./cr/cpf": {
-      "types": "./dist/cr/cpf.d.ts",
-      "import": "./dist/cr/cpf.js",
-      "default": "./dist/cr/cpf.js"
+      "types": "./dist/generated/cr/cpf.d.ts",
+      "import": "./dist/generated/cr/cpf.js",
+      "default": "./dist/generated/cr/cpf.js"
     },
     "./creditcard": {
-      "types": "./dist/creditcard.d.ts",
-      "import": "./dist/creditcard.js",
-      "default": "./dist/creditcard.js"
+      "types": "./dist/generated/creditcard.d.ts",
+      "import": "./dist/generated/creditcard.js",
+      "default": "./dist/generated/creditcard.js"
     },
     "./crypto/btcbase58": {
-      "types": "./dist/crypto/btcbase58.d.ts",
-      "import": "./dist/crypto/btcbase58.js",
-      "default": "./dist/crypto/btcbase58.js"
+      "types": "./dist/generated/crypto/btcbase58.d.ts",
+      "import": "./dist/generated/crypto/btcbase58.js",
+      "default": "./dist/generated/crypto/btcbase58.js"
     },
     "./crypto/btcbech32": {
-      "types": "./dist/crypto/btcbech32.d.ts",
-      "import": "./dist/crypto/btcbech32.js",
-      "default": "./dist/crypto/btcbech32.js"
+      "types": "./dist/generated/crypto/btcbech32.d.ts",
+      "import": "./dist/generated/crypto/btcbech32.js",
+      "default": "./dist/generated/crypto/btcbech32.js"
     },
     "./crypto/eth": {
-      "types": "./dist/crypto/eth.d.ts",
-      "import": "./dist/crypto/eth.js",
-      "default": "./dist/crypto/eth.js"
+      "types": "./dist/generated/crypto/eth.d.ts",
+      "import": "./dist/generated/crypto/eth.js",
+      "default": "./dist/generated/crypto/eth.js"
     },
     "./crypto/wallet": {
-      "types": "./dist/crypto/wallet.d.ts",
-      "import": "./dist/crypto/wallet.js",
-      "default": "./dist/crypto/wallet.js"
+      "types": "./dist/generated/crypto/wallet.d.ts",
+      "import": "./dist/generated/crypto/wallet.js",
+      "default": "./dist/generated/crypto/wallet.js"
     },
     "./cu/ni": {
-      "types": "./dist/cu/ni.d.ts",
-      "import": "./dist/cu/ni.js",
-      "default": "./dist/cu/ni.js"
+      "types": "./dist/generated/cu/ni.d.ts",
+      "import": "./dist/generated/cu/ni.js",
+      "default": "./dist/generated/cu/ni.js"
     },
     "./cy/vat": {
-      "types": "./dist/cy/vat.d.ts",
-      "import": "./dist/cy/vat.js",
-      "default": "./dist/cy/vat.js"
+      "types": "./dist/generated/cy/vat.d.ts",
+      "import": "./dist/generated/cy/vat.js",
+      "default": "./dist/generated/cy/vat.js"
     },
     "./cz/bankaccount": {
-      "types": "./dist/cz/bankaccount.d.ts",
-      "import": "./dist/cz/bankaccount.js",
-      "default": "./dist/cz/bankaccount.js"
+      "types": "./dist/generated/cz/bankaccount.d.ts",
+      "import": "./dist/generated/cz/bankaccount.js",
+      "default": "./dist/generated/cz/bankaccount.js"
     },
     "./cz/dic": {
-      "types": "./dist/cz/dic.d.ts",
-      "import": "./dist/cz/dic.js",
-      "default": "./dist/cz/dic.js"
+      "types": "./dist/generated/cz/dic.d.ts",
+      "import": "./dist/generated/cz/dic.js",
+      "default": "./dist/generated/cz/dic.js"
     },
     "./cz/ico": {
-      "types": "./dist/cz/ico.d.ts",
-      "import": "./dist/cz/ico.js",
-      "default": "./dist/cz/ico.js"
+      "types": "./dist/generated/cz/ico.d.ts",
+      "import": "./dist/generated/cz/ico.js",
+      "default": "./dist/generated/cz/ico.js"
     },
     "./cz/rc": {
-      "types": "./dist/cz/rc.d.ts",
-      "import": "./dist/cz/rc.js",
-      "default": "./dist/cz/rc.js"
+      "types": "./dist/generated/cz/rc.d.ts",
+      "import": "./dist/generated/cz/rc.js",
+      "default": "./dist/generated/cz/rc.js"
     },
     "./de/handelsreg": {
-      "types": "./dist/de/handelsreg.d.ts",
-      "import": "./dist/de/handelsreg.js",
-      "default": "./dist/de/handelsreg.js"
+      "types": "./dist/generated/de/handelsreg.d.ts",
+      "import": "./dist/generated/de/handelsreg.js",
+      "default": "./dist/generated/de/handelsreg.js"
     },
     "./de/idnr": {
-      "types": "./dist/de/idnr.d.ts",
-      "import": "./dist/de/idnr.js",
-      "default": "./dist/de/idnr.js"
+      "types": "./dist/generated/de/idnr.d.ts",
+      "import": "./dist/generated/de/idnr.js",
+      "default": "./dist/generated/de/idnr.js"
     },
     "./de/stnr": {
-      "types": "./dist/de/stnr.d.ts",
-      "import": "./dist/de/stnr.js",
-      "default": "./dist/de/stnr.js"
+      "types": "./dist/generated/de/stnr.d.ts",
+      "import": "./dist/generated/de/stnr.js",
+      "default": "./dist/generated/de/stnr.js"
     },
     "./de/svnr": {
-      "types": "./dist/de/svnr.d.ts",
-      "import": "./dist/de/svnr.js",
-      "default": "./dist/de/svnr.js"
+      "types": "./dist/generated/de/svnr.d.ts",
+      "import": "./dist/generated/de/svnr.js",
+      "default": "./dist/generated/de/svnr.js"
     },
     "./de/vat": {
-      "types": "./dist/de/vat.d.ts",
-      "import": "./dist/de/vat.js",
-      "default": "./dist/de/vat.js"
+      "types": "./dist/generated/de/vat.d.ts",
+      "import": "./dist/generated/de/vat.js",
+      "default": "./dist/generated/de/vat.js"
     },
     "./dk/cpr": {
-      "types": "./dist/dk/cpr.d.ts",
-      "import": "./dist/dk/cpr.js",
-      "default": "./dist/dk/cpr.js"
+      "types": "./dist/generated/dk/cpr.d.ts",
+      "import": "./dist/generated/dk/cpr.js",
+      "default": "./dist/generated/dk/cpr.js"
     },
     "./dk/cvr": {
-      "types": "./dist/dk/cvr.d.ts",
-      "import": "./dist/dk/cvr.js",
-      "default": "./dist/dk/cvr.js"
+      "types": "./dist/generated/dk/cvr.d.ts",
+      "import": "./dist/generated/dk/cvr.js",
+      "default": "./dist/generated/dk/cvr.js"
     },
     "./dk/vat": {
-      "types": "./dist/dk/vat.d.ts",
-      "import": "./dist/dk/vat.js",
-      "default": "./dist/dk/vat.js"
+      "types": "./dist/generated/dk/vat.d.ts",
+      "import": "./dist/generated/dk/vat.js",
+      "default": "./dist/generated/dk/vat.js"
     },
     "./do/rnc": {
-      "types": "./dist/do/rnc.d.ts",
-      "import": "./dist/do/rnc.js",
-      "default": "./dist/do/rnc.js"
+      "types": "./dist/generated/do/rnc.d.ts",
+      "import": "./dist/generated/do/rnc.js",
+      "default": "./dist/generated/do/rnc.js"
     },
     "./ec/ruc": {
-      "types": "./dist/ec/ruc.d.ts",
-      "import": "./dist/ec/ruc.js",
-      "default": "./dist/ec/ruc.js"
+      "types": "./dist/generated/ec/ruc.d.ts",
+      "import": "./dist/generated/ec/ruc.js",
+      "default": "./dist/generated/ec/ruc.js"
     },
     "./ee/ik": {
-      "types": "./dist/ee/ik.d.ts",
-      "import": "./dist/ee/ik.js",
-      "default": "./dist/ee/ik.js"
+      "types": "./dist/generated/ee/ik.d.ts",
+      "import": "./dist/generated/ee/ik.js",
+      "default": "./dist/generated/ee/ik.js"
     },
     "./ee/registrikood": {
-      "types": "./dist/ee/registrikood.d.ts",
-      "import": "./dist/ee/registrikood.js",
-      "default": "./dist/ee/registrikood.js"
+      "types": "./dist/generated/ee/registrikood.d.ts",
+      "import": "./dist/generated/ee/registrikood.js",
+      "default": "./dist/generated/ee/registrikood.js"
     },
     "./ee/vat": {
-      "types": "./dist/ee/vat.d.ts",
-      "import": "./dist/ee/vat.js",
-      "default": "./dist/ee/vat.js"
+      "types": "./dist/generated/ee/vat.d.ts",
+      "import": "./dist/generated/ee/vat.js",
+      "default": "./dist/generated/ee/vat.js"
     },
     "./eg/tn": {
-      "types": "./dist/eg/tn.d.ts",
-      "import": "./dist/eg/tn.js",
-      "default": "./dist/eg/tn.js"
+      "types": "./dist/generated/eg/tn.d.ts",
+      "import": "./dist/generated/eg/tn.js",
+      "default": "./dist/generated/eg/tn.js"
     },
     "./es/cif": {
-      "types": "./dist/es/cif.d.ts",
-      "import": "./dist/es/cif.js",
-      "default": "./dist/es/cif.js"
+      "types": "./dist/generated/es/cif.d.ts",
+      "import": "./dist/generated/es/cif.js",
+      "default": "./dist/generated/es/cif.js"
     },
     "./es/dni": {
-      "types": "./dist/es/dni.d.ts",
-      "import": "./dist/es/dni.js",
-      "default": "./dist/es/dni.js"
+      "types": "./dist/generated/es/dni.d.ts",
+      "import": "./dist/generated/es/dni.js",
+      "default": "./dist/generated/es/dni.js"
     },
     "./es/nie": {
-      "types": "./dist/es/nie.d.ts",
-      "import": "./dist/es/nie.js",
-      "default": "./dist/es/nie.js"
+      "types": "./dist/generated/es/nie.d.ts",
+      "import": "./dist/generated/es/nie.js",
+      "default": "./dist/generated/es/nie.js"
     },
     "./es/nss": {
-      "types": "./dist/es/nss.d.ts",
-      "import": "./dist/es/nss.js",
-      "default": "./dist/es/nss.js"
+      "types": "./dist/generated/es/nss.d.ts",
+      "import": "./dist/generated/es/nss.js",
+      "default": "./dist/generated/es/nss.js"
     },
     "./es/vat": {
-      "types": "./dist/es/vat.d.ts",
-      "import": "./dist/es/vat.js",
-      "default": "./dist/es/vat.js"
+      "types": "./dist/generated/es/vat.d.ts",
+      "import": "./dist/generated/es/vat.js",
+      "default": "./dist/generated/es/vat.js"
     },
     "./eu/vat": {
-      "types": "./dist/eu/vat.d.ts",
-      "import": "./dist/eu/vat.js",
-      "default": "./dist/eu/vat.js"
+      "types": "./dist/generated/eu/vat.d.ts",
+      "import": "./dist/generated/eu/vat.js",
+      "default": "./dist/generated/eu/vat.js"
     },
     "./fi/hetu": {
-      "types": "./dist/fi/hetu.d.ts",
-      "import": "./dist/fi/hetu.js",
-      "default": "./dist/fi/hetu.js"
+      "types": "./dist/generated/fi/hetu.d.ts",
+      "import": "./dist/generated/fi/hetu.js",
+      "default": "./dist/generated/fi/hetu.js"
     },
     "./fi/vat": {
-      "types": "./dist/fi/vat.d.ts",
-      "import": "./dist/fi/vat.js",
-      "default": "./dist/fi/vat.js"
+      "types": "./dist/generated/fi/vat.d.ts",
+      "import": "./dist/generated/fi/vat.js",
+      "default": "./dist/generated/fi/vat.js"
     },
     "./fi/ytunnus": {
-      "types": "./dist/fi/ytunnus.d.ts",
-      "import": "./dist/fi/ytunnus.js",
-      "default": "./dist/fi/ytunnus.js"
+      "types": "./dist/generated/fi/ytunnus.d.ts",
+      "import": "./dist/generated/fi/ytunnus.js",
+      "default": "./dist/generated/fi/ytunnus.js"
     },
     "./fr/nif": {
-      "types": "./dist/fr/nif.d.ts",
-      "import": "./dist/fr/nif.js",
-      "default": "./dist/fr/nif.js"
+      "types": "./dist/generated/fr/nif.d.ts",
+      "import": "./dist/generated/fr/nif.js",
+      "default": "./dist/generated/fr/nif.js"
     },
     "./fr/nir": {
-      "types": "./dist/fr/nir.d.ts",
-      "import": "./dist/fr/nir.js",
-      "default": "./dist/fr/nir.js"
+      "types": "./dist/generated/fr/nir.d.ts",
+      "import": "./dist/generated/fr/nir.js",
+      "default": "./dist/generated/fr/nir.js"
     },
     "./fr/siren": {
-      "types": "./dist/fr/siren.d.ts",
-      "import": "./dist/fr/siren.js",
-      "default": "./dist/fr/siren.js"
+      "types": "./dist/generated/fr/siren.d.ts",
+      "import": "./dist/generated/fr/siren.js",
+      "default": "./dist/generated/fr/siren.js"
     },
     "./fr/siret": {
-      "types": "./dist/fr/siret.d.ts",
-      "import": "./dist/fr/siret.js",
-      "default": "./dist/fr/siret.js"
+      "types": "./dist/generated/fr/siret.d.ts",
+      "import": "./dist/generated/fr/siret.js",
+      "default": "./dist/generated/fr/siret.js"
     },
     "./fr/tva": {
-      "types": "./dist/fr/tva.d.ts",
-      "import": "./dist/fr/tva.js",
-      "default": "./dist/fr/tva.js"
+      "types": "./dist/generated/fr/tva.d.ts",
+      "import": "./dist/generated/fr/tva.js",
+      "default": "./dist/generated/fr/tva.js"
     },
     "./gb/nhs": {
-      "types": "./dist/gb/nhs.d.ts",
-      "import": "./dist/gb/nhs.js",
-      "default": "./dist/gb/nhs.js"
+      "types": "./dist/generated/gb/nhs.d.ts",
+      "import": "./dist/generated/gb/nhs.js",
+      "default": "./dist/generated/gb/nhs.js"
     },
     "./gb/nino": {
-      "types": "./dist/gb/nino.d.ts",
-      "import": "./dist/gb/nino.js",
-      "default": "./dist/gb/nino.js"
+      "types": "./dist/generated/gb/nino.d.ts",
+      "import": "./dist/generated/gb/nino.js",
+      "default": "./dist/generated/gb/nino.js"
     },
     "./gb/sedol": {
-      "types": "./dist/gb/sedol.d.ts",
-      "import": "./dist/gb/sedol.js",
-      "default": "./dist/gb/sedol.js"
+      "types": "./dist/generated/gb/sedol.d.ts",
+      "import": "./dist/generated/gb/sedol.js",
+      "default": "./dist/generated/gb/sedol.js"
     },
     "./gb/utr": {
-      "types": "./dist/gb/utr.d.ts",
-      "import": "./dist/gb/utr.js",
-      "default": "./dist/gb/utr.js"
+      "types": "./dist/generated/gb/utr.d.ts",
+      "import": "./dist/generated/gb/utr.js",
+      "default": "./dist/generated/gb/utr.js"
     },
     "./gb/vat": {
-      "types": "./dist/gb/vat.d.ts",
-      "import": "./dist/gb/vat.js",
-      "default": "./dist/gb/vat.js"
+      "types": "./dist/generated/gb/vat.d.ts",
+      "import": "./dist/generated/gb/vat.js",
+      "default": "./dist/generated/gb/vat.js"
     },
     "./ge/pin": {
-      "types": "./dist/ge/pin.d.ts",
-      "import": "./dist/ge/pin.js",
-      "default": "./dist/ge/pin.js"
+      "types": "./dist/generated/ge/pin.d.ts",
+      "import": "./dist/generated/ge/pin.js",
+      "default": "./dist/generated/ge/pin.js"
     },
     "./gh/tin": {
-      "types": "./dist/gh/tin.d.ts",
-      "import": "./dist/gh/tin.js",
-      "default": "./dist/gh/tin.js"
+      "types": "./dist/generated/gh/tin.d.ts",
+      "import": "./dist/generated/gh/tin.js",
+      "default": "./dist/generated/gh/tin.js"
     },
     "./gr/amka": {
-      "types": "./dist/gr/amka.d.ts",
-      "import": "./dist/gr/amka.js",
-      "default": "./dist/gr/amka.js"
+      "types": "./dist/generated/gr/amka.d.ts",
+      "import": "./dist/generated/gr/amka.js",
+      "default": "./dist/generated/gr/amka.js"
     },
     "./gr/vat": {
-      "types": "./dist/gr/vat.d.ts",
-      "import": "./dist/gr/vat.js",
-      "default": "./dist/gr/vat.js"
+      "types": "./dist/generated/gr/vat.d.ts",
+      "import": "./dist/generated/gr/vat.js",
+      "default": "./dist/generated/gr/vat.js"
     },
     "./gt/nit": {
-      "types": "./dist/gt/nit.d.ts",
-      "import": "./dist/gt/nit.js",
-      "default": "./dist/gt/nit.js"
+      "types": "./dist/generated/gt/nit.d.ts",
+      "import": "./dist/generated/gt/nit.js",
+      "default": "./dist/generated/gt/nit.js"
     },
     "./hk/hkid": {
-      "types": "./dist/hk/hkid.d.ts",
-      "import": "./dist/hk/hkid.js",
-      "default": "./dist/hk/hkid.js"
+      "types": "./dist/generated/hk/hkid.d.ts",
+      "import": "./dist/generated/hk/hkid.js",
+      "default": "./dist/generated/hk/hkid.js"
     },
     "./hr/vat": {
-      "types": "./dist/hr/vat.d.ts",
-      "import": "./dist/hr/vat.js",
-      "default": "./dist/hr/vat.js"
+      "types": "./dist/generated/hr/vat.d.ts",
+      "import": "./dist/generated/hr/vat.js",
+      "default": "./dist/generated/hr/vat.js"
     },
     "./hu/vat": {
-      "types": "./dist/hu/vat.d.ts",
-      "import": "./dist/hu/vat.js",
-      "default": "./dist/hu/vat.js"
+      "types": "./dist/generated/hu/vat.d.ts",
+      "import": "./dist/generated/hu/vat.js",
+      "default": "./dist/generated/hu/vat.js"
     },
     "./iban": {
-      "types": "./dist/iban.d.ts",
-      "import": "./dist/iban.js",
-      "default": "./dist/iban.js"
+      "types": "./dist/generated/iban.d.ts",
+      "import": "./dist/generated/iban.js",
+      "default": "./dist/generated/iban.js"
     },
     "./id/npwp": {
-      "types": "./dist/id/npwp.d.ts",
-      "import": "./dist/id/npwp.js",
-      "default": "./dist/id/npwp.js"
+      "types": "./dist/generated/id/npwp.d.ts",
+      "import": "./dist/generated/id/npwp.js",
+      "default": "./dist/generated/id/npwp.js"
     },
     "./ie/pps": {
-      "types": "./dist/ie/pps.d.ts",
-      "import": "./dist/ie/pps.js",
-      "default": "./dist/ie/pps.js"
+      "types": "./dist/generated/ie/pps.d.ts",
+      "import": "./dist/generated/ie/pps.js",
+      "default": "./dist/generated/ie/pps.js"
     },
     "./ie/vat": {
-      "types": "./dist/ie/vat.d.ts",
-      "import": "./dist/ie/vat.js",
-      "default": "./dist/ie/vat.js"
+      "types": "./dist/generated/ie/vat.d.ts",
+      "import": "./dist/generated/ie/vat.js",
+      "default": "./dist/generated/ie/vat.js"
     },
     "./il/idnr": {
-      "types": "./dist/il/idnr.d.ts",
-      "import": "./dist/il/idnr.js",
-      "default": "./dist/il/idnr.js"
+      "types": "./dist/generated/il/idnr.d.ts",
+      "import": "./dist/generated/il/idnr.js",
+      "default": "./dist/generated/il/idnr.js"
     },
     "./in/aadhaar": {
-      "types": "./dist/in/aadhaar.d.ts",
-      "import": "./dist/in/aadhaar.js",
-      "default": "./dist/in/aadhaar.js"
+      "types": "./dist/generated/in/aadhaar.d.ts",
+      "import": "./dist/generated/in/aadhaar.js",
+      "default": "./dist/generated/in/aadhaar.js"
     },
     "./in/gstin": {
-      "types": "./dist/in/gstin.d.ts",
-      "import": "./dist/in/gstin.js",
-      "default": "./dist/in/gstin.js"
+      "types": "./dist/generated/in/gstin.d.ts",
+      "import": "./dist/generated/in/gstin.js",
+      "default": "./dist/generated/in/gstin.js"
     },
     "./in/pan": {
-      "types": "./dist/in/pan.d.ts",
-      "import": "./dist/in/pan.js",
-      "default": "./dist/in/pan.js"
+      "types": "./dist/generated/in/pan.d.ts",
+      "import": "./dist/generated/in/pan.js",
+      "default": "./dist/generated/in/pan.js"
     },
     "./iq/nid": {
-      "types": "./dist/iq/nid.d.ts",
-      "import": "./dist/iq/nid.js",
-      "default": "./dist/iq/nid.js"
+      "types": "./dist/generated/iq/nid.d.ts",
+      "import": "./dist/generated/iq/nid.js",
+      "default": "./dist/generated/iq/nid.js"
     },
     "./ir/nid": {
-      "types": "./dist/ir/nid.d.ts",
-      "import": "./dist/ir/nid.js",
-      "default": "./dist/ir/nid.js"
+      "types": "./dist/generated/ir/nid.d.ts",
+      "import": "./dist/generated/ir/nid.js",
+      "default": "./dist/generated/ir/nid.js"
     },
     "./is/kennitala": {
-      "types": "./dist/is/kennitala.d.ts",
-      "import": "./dist/is/kennitala.js",
-      "default": "./dist/is/kennitala.js"
+      "types": "./dist/generated/is/kennitala.d.ts",
+      "import": "./dist/generated/is/kennitala.js",
+      "default": "./dist/generated/is/kennitala.js"
     },
     "./is/vsk": {
-      "types": "./dist/is/vsk.d.ts",
-      "import": "./dist/is/vsk.js",
-      "default": "./dist/is/vsk.js"
+      "types": "./dist/generated/is/vsk.d.ts",
+      "import": "./dist/generated/is/vsk.js",
+      "default": "./dist/generated/is/vsk.js"
     },
     "./isin": {
-      "types": "./dist/isin.d.ts",
-      "import": "./dist/isin.js",
-      "default": "./dist/isin.js"
+      "types": "./dist/generated/isin.d.ts",
+      "import": "./dist/generated/isin.js",
+      "default": "./dist/generated/isin.js"
     },
     "./it/codicefiscale": {
-      "types": "./dist/it/codicefiscale.d.ts",
-      "import": "./dist/it/codicefiscale.js",
-      "default": "./dist/it/codicefiscale.js"
+      "types": "./dist/generated/it/codicefiscale.d.ts",
+      "import": "./dist/generated/it/codicefiscale.js",
+      "default": "./dist/generated/it/codicefiscale.js"
     },
     "./it/iva": {
-      "types": "./dist/it/iva.d.ts",
-      "import": "./dist/it/iva.js",
-      "default": "./dist/it/iva.js"
+      "types": "./dist/generated/it/iva.d.ts",
+      "import": "./dist/generated/it/iva.js",
+      "default": "./dist/generated/it/iva.js"
     },
     "./jp/cn": {
-      "types": "./dist/jp/cn.d.ts",
-      "import": "./dist/jp/cn.js",
-      "default": "./dist/jp/cn.js"
+      "types": "./dist/generated/jp/cn.d.ts",
+      "import": "./dist/generated/jp/cn.js",
+      "default": "./dist/generated/jp/cn.js"
     },
     "./jp/mynumber": {
-      "types": "./dist/jp/mynumber.d.ts",
-      "import": "./dist/jp/mynumber.js",
-      "default": "./dist/jp/mynumber.js"
+      "types": "./dist/generated/jp/mynumber.d.ts",
+      "import": "./dist/generated/jp/mynumber.js",
+      "default": "./dist/generated/jp/mynumber.js"
     },
     "./kr/brn": {
-      "types": "./dist/kr/brn.d.ts",
-      "import": "./dist/kr/brn.js",
-      "default": "./dist/kr/brn.js"
+      "types": "./dist/generated/kr/brn.d.ts",
+      "import": "./dist/generated/kr/brn.js",
+      "default": "./dist/generated/kr/brn.js"
     },
     "./kr/rrn": {
-      "types": "./dist/kr/rrn.d.ts",
-      "import": "./dist/kr/rrn.js",
-      "default": "./dist/kr/rrn.js"
+      "types": "./dist/generated/kr/rrn.d.ts",
+      "import": "./dist/generated/kr/rrn.js",
+      "default": "./dist/generated/kr/rrn.js"
     },
     "./kw/civil": {
-      "types": "./dist/kw/civil.d.ts",
-      "import": "./dist/kw/civil.js",
-      "default": "./dist/kw/civil.js"
+      "types": "./dist/generated/kw/civil.d.ts",
+      "import": "./dist/generated/kw/civil.js",
+      "default": "./dist/generated/kw/civil.js"
     },
     "./kz/iin": {
-      "types": "./dist/kz/iin.d.ts",
-      "import": "./dist/kz/iin.js",
-      "default": "./dist/kz/iin.js"
+      "types": "./dist/generated/kz/iin.d.ts",
+      "import": "./dist/generated/kz/iin.js",
+      "default": "./dist/generated/kz/iin.js"
     },
     "./lei": {
-      "types": "./dist/lei.d.ts",
-      "import": "./dist/lei.js",
-      "default": "./dist/lei.js"
+      "types": "./dist/generated/lei.d.ts",
+      "import": "./dist/generated/lei.js",
+      "default": "./dist/generated/lei.js"
     },
     "./li/peid": {
-      "types": "./dist/li/peid.d.ts",
-      "import": "./dist/li/peid.js",
-      "default": "./dist/li/peid.js"
+      "types": "./dist/generated/li/peid.d.ts",
+      "import": "./dist/generated/li/peid.js",
+      "default": "./dist/generated/li/peid.js"
     },
     "./lk/nic": {
-      "types": "./dist/lk/nic.d.ts",
-      "import": "./dist/lk/nic.js",
-      "default": "./dist/lk/nic.js"
+      "types": "./dist/generated/lk/nic.d.ts",
+      "import": "./dist/generated/lk/nic.js",
+      "default": "./dist/generated/lk/nic.js"
     },
     "./lt/asmens": {
-      "types": "./dist/lt/asmens.d.ts",
-      "import": "./dist/lt/asmens.js",
-      "default": "./dist/lt/asmens.js"
+      "types": "./dist/generated/lt/asmens.d.ts",
+      "import": "./dist/generated/lt/asmens.js",
+      "default": "./dist/generated/lt/asmens.js"
     },
     "./lt/vat": {
-      "types": "./dist/lt/vat.d.ts",
-      "import": "./dist/lt/vat.js",
-      "default": "./dist/lt/vat.js"
+      "types": "./dist/generated/lt/vat.d.ts",
+      "import": "./dist/generated/lt/vat.js",
+      "default": "./dist/generated/lt/vat.js"
     },
     "./lu/vat": {
-      "types": "./dist/lu/vat.d.ts",
-      "import": "./dist/lu/vat.js",
-      "default": "./dist/lu/vat.js"
+      "types": "./dist/generated/lu/vat.d.ts",
+      "import": "./dist/generated/lu/vat.js",
+      "default": "./dist/generated/lu/vat.js"
     },
     "./luhn": {
-      "types": "./dist/luhn.d.ts",
-      "import": "./dist/luhn.js",
-      "default": "./dist/luhn.js"
+      "types": "./dist/generated/luhn.d.ts",
+      "import": "./dist/generated/luhn.js",
+      "default": "./dist/generated/luhn.js"
     },
     "./lv/vat": {
-      "types": "./dist/lv/vat.d.ts",
-      "import": "./dist/lv/vat.js",
-      "default": "./dist/lv/vat.js"
+      "types": "./dist/generated/lv/vat.d.ts",
+      "import": "./dist/generated/lv/vat.js",
+      "default": "./dist/generated/lv/vat.js"
     },
     "./ma/ice": {
-      "types": "./dist/ma/ice.d.ts",
-      "import": "./dist/ma/ice.js",
-      "default": "./dist/ma/ice.js"
+      "types": "./dist/generated/ma/ice.d.ts",
+      "import": "./dist/generated/ma/ice.js",
+      "default": "./dist/generated/ma/ice.js"
     },
     "./mc/tva": {
-      "types": "./dist/mc/tva.d.ts",
-      "import": "./dist/mc/tva.js",
-      "default": "./dist/mc/tva.js"
+      "types": "./dist/generated/mc/tva.d.ts",
+      "import": "./dist/generated/mc/tva.js",
+      "default": "./dist/generated/mc/tva.js"
     },
     "./md/idno": {
-      "types": "./dist/md/idno.d.ts",
-      "import": "./dist/md/idno.js",
-      "default": "./dist/md/idno.js"
+      "types": "./dist/generated/md/idno.d.ts",
+      "import": "./dist/generated/md/idno.js",
+      "default": "./dist/generated/md/idno.js"
     },
     "./me/pib": {
-      "types": "./dist/me/pib.d.ts",
-      "import": "./dist/me/pib.js",
-      "default": "./dist/me/pib.js"
+      "types": "./dist/generated/me/pib.d.ts",
+      "import": "./dist/generated/me/pib.js",
+      "default": "./dist/generated/me/pib.js"
     },
     "./mk/edb": {
-      "types": "./dist/mk/edb.d.ts",
-      "import": "./dist/mk/edb.js",
-      "default": "./dist/mk/edb.js"
+      "types": "./dist/generated/mk/edb.d.ts",
+      "import": "./dist/generated/mk/edb.js",
+      "default": "./dist/generated/mk/edb.js"
     },
     "./mt/vat": {
-      "types": "./dist/mt/vat.d.ts",
-      "import": "./dist/mt/vat.js",
-      "default": "./dist/mt/vat.js"
+      "types": "./dist/generated/mt/vat.d.ts",
+      "import": "./dist/generated/mt/vat.js",
+      "default": "./dist/generated/mt/vat.js"
     },
     "./mu/brn": {
-      "types": "./dist/mu/brn.d.ts",
-      "import": "./dist/mu/brn.js",
-      "default": "./dist/mu/brn.js"
+      "types": "./dist/generated/mu/brn.d.ts",
+      "import": "./dist/generated/mu/brn.js",
+      "default": "./dist/generated/mu/brn.js"
     },
     "./mx/clabe": {
-      "types": "./dist/mx/clabe.d.ts",
-      "import": "./dist/mx/clabe.js",
-      "default": "./dist/mx/clabe.js"
+      "types": "./dist/generated/mx/clabe.d.ts",
+      "import": "./dist/generated/mx/clabe.js",
+      "default": "./dist/generated/mx/clabe.js"
     },
     "./mx/curp": {
-      "types": "./dist/mx/curp.d.ts",
-      "import": "./dist/mx/curp.js",
-      "default": "./dist/mx/curp.js"
+      "types": "./dist/generated/mx/curp.d.ts",
+      "import": "./dist/generated/mx/curp.js",
+      "default": "./dist/generated/mx/curp.js"
     },
     "./mx/rfc": {
-      "types": "./dist/mx/rfc.d.ts",
-      "import": "./dist/mx/rfc.js",
-      "default": "./dist/mx/rfc.js"
+      "types": "./dist/generated/mx/rfc.d.ts",
+      "import": "./dist/generated/mx/rfc.js",
+      "default": "./dist/generated/mx/rfc.js"
     },
     "./my/nric": {
-      "types": "./dist/my/nric.d.ts",
-      "import": "./dist/my/nric.js",
-      "default": "./dist/my/nric.js"
+      "types": "./dist/generated/my/nric.d.ts",
+      "import": "./dist/generated/my/nric.js",
+      "default": "./dist/generated/my/nric.js"
     },
     "./native": {
       "types": "./dist/native.d.ts",
@@ -717,54 +717,54 @@
       "default": "./dist/native-node.js"
     },
     "./ng/nin": {
-      "types": "./dist/ng/nin.d.ts",
-      "import": "./dist/ng/nin.js",
-      "default": "./dist/ng/nin.js"
+      "types": "./dist/generated/ng/nin.d.ts",
+      "import": "./dist/generated/ng/nin.js",
+      "default": "./dist/generated/ng/nin.js"
     },
     "./ni/ruc": {
-      "types": "./dist/ni/ruc.d.ts",
-      "import": "./dist/ni/ruc.js",
-      "default": "./dist/ni/ruc.js"
+      "types": "./dist/generated/ni/ruc.d.ts",
+      "import": "./dist/generated/ni/ruc.js",
+      "default": "./dist/generated/ni/ruc.js"
     },
     "./nl/bsn": {
-      "types": "./dist/nl/bsn.d.ts",
-      "import": "./dist/nl/bsn.js",
-      "default": "./dist/nl/bsn.js"
+      "types": "./dist/generated/nl/bsn.d.ts",
+      "import": "./dist/generated/nl/bsn.js",
+      "default": "./dist/generated/nl/bsn.js"
     },
     "./nl/kvk": {
-      "types": "./dist/nl/kvk.d.ts",
-      "import": "./dist/nl/kvk.js",
-      "default": "./dist/nl/kvk.js"
+      "types": "./dist/generated/nl/kvk.d.ts",
+      "import": "./dist/generated/nl/kvk.js",
+      "default": "./dist/generated/nl/kvk.js"
     },
     "./nl/vat": {
-      "types": "./dist/nl/vat.d.ts",
-      "import": "./dist/nl/vat.js",
-      "default": "./dist/nl/vat.js"
+      "types": "./dist/generated/nl/vat.d.ts",
+      "import": "./dist/generated/nl/vat.js",
+      "default": "./dist/generated/nl/vat.js"
     },
     "./no/fodselsnummer": {
-      "types": "./dist/no/fodselsnummer.d.ts",
-      "import": "./dist/no/fodselsnummer.js",
-      "default": "./dist/no/fodselsnummer.js"
+      "types": "./dist/generated/no/fodselsnummer.d.ts",
+      "import": "./dist/generated/no/fodselsnummer.js",
+      "default": "./dist/generated/no/fodselsnummer.js"
     },
     "./no/mva": {
-      "types": "./dist/no/mva.d.ts",
-      "import": "./dist/no/mva.js",
-      "default": "./dist/no/mva.js"
+      "types": "./dist/generated/no/mva.d.ts",
+      "import": "./dist/generated/no/mva.js",
+      "default": "./dist/generated/no/mva.js"
     },
     "./no/orgnr": {
-      "types": "./dist/no/orgnr.d.ts",
-      "import": "./dist/no/orgnr.js",
-      "default": "./dist/no/orgnr.js"
+      "types": "./dist/generated/no/orgnr.d.ts",
+      "import": "./dist/generated/no/orgnr.js",
+      "default": "./dist/generated/no/orgnr.js"
     },
     "./nz/ird": {
-      "types": "./dist/nz/ird.d.ts",
-      "import": "./dist/nz/ird.js",
-      "default": "./dist/nz/ird.js"
+      "types": "./dist/generated/nz/ird.d.ts",
+      "import": "./dist/generated/nz/ird.js",
+      "default": "./dist/generated/nz/ird.js"
     },
     "./pa/ruc": {
-      "types": "./dist/pa/ruc.d.ts",
-      "import": "./dist/pa/ruc.js",
-      "default": "./dist/pa/ruc.js"
+      "types": "./dist/generated/pa/ruc.d.ts",
+      "import": "./dist/generated/pa/ruc.js",
+      "default": "./dist/generated/pa/ruc.js"
     },
     "./patterns": {
       "types": "./dist/patterns.d.ts",
@@ -772,188 +772,185 @@
       "default": "./dist/patterns.js"
     },
     "./pe/ruc": {
-      "types": "./dist/pe/ruc.d.ts",
-      "import": "./dist/pe/ruc.js",
-      "default": "./dist/pe/ruc.js"
+      "types": "./dist/generated/pe/ruc.d.ts",
+      "import": "./dist/generated/pe/ruc.js",
+      "default": "./dist/generated/pe/ruc.js"
     },
     "./ph/philid": {
-      "types": "./dist/ph/philid.d.ts",
-      "import": "./dist/ph/philid.js",
-      "default": "./dist/ph/philid.js"
+      "types": "./dist/generated/ph/philid.d.ts",
+      "import": "./dist/generated/ph/philid.js",
+      "default": "./dist/generated/ph/philid.js"
     },
     "./pk/cnic": {
-      "types": "./dist/pk/cnic.d.ts",
-      "import": "./dist/pk/cnic.js",
-      "default": "./dist/pk/cnic.js"
+      "types": "./dist/generated/pk/cnic.d.ts",
+      "import": "./dist/generated/pk/cnic.js",
+      "default": "./dist/generated/pk/cnic.js"
     },
     "./pl/nip": {
-      "types": "./dist/pl/nip.d.ts",
-      "import": "./dist/pl/nip.js",
-      "default": "./dist/pl/nip.js"
+      "types": "./dist/generated/pl/nip.d.ts",
+      "import": "./dist/generated/pl/nip.js",
+      "default": "./dist/generated/pl/nip.js"
     },
     "./pl/pesel": {
-      "types": "./dist/pl/pesel.d.ts",
-      "import": "./dist/pl/pesel.js",
-      "default": "./dist/pl/pesel.js"
+      "types": "./dist/generated/pl/pesel.d.ts",
+      "import": "./dist/generated/pl/pesel.js",
+      "default": "./dist/generated/pl/pesel.js"
     },
     "./pl/regon": {
-      "types": "./dist/pl/regon.d.ts",
-      "import": "./dist/pl/regon.js",
-      "default": "./dist/pl/regon.js"
+      "types": "./dist/generated/pl/regon.d.ts",
+      "import": "./dist/generated/pl/regon.js",
+      "default": "./dist/generated/pl/regon.js"
     },
     "./pt/cc": {
-      "types": "./dist/pt/cc.d.ts",
-      "import": "./dist/pt/cc.js",
-      "default": "./dist/pt/cc.js"
+      "types": "./dist/generated/pt/cc.d.ts",
+      "import": "./dist/generated/pt/cc.js",
+      "default": "./dist/generated/pt/cc.js"
     },
     "./pt/vat": {
-      "types": "./dist/pt/vat.d.ts",
-      "import": "./dist/pt/vat.js",
-      "default": "./dist/pt/vat.js"
+      "types": "./dist/generated/pt/vat.d.ts",
+      "import": "./dist/generated/pt/vat.js",
+      "default": "./dist/generated/pt/vat.js"
     },
     "./registry.json": "./registry.json",
     "./ro/cnp": {
-      "types": "./dist/ro/cnp.d.ts",
-      "import": "./dist/ro/cnp.js",
-      "default": "./dist/ro/cnp.js"
+      "types": "./dist/generated/ro/cnp.d.ts",
+      "import": "./dist/generated/ro/cnp.js",
+      "default": "./dist/generated/ro/cnp.js"
     },
     "./ro/vat": {
-      "types": "./dist/ro/vat.d.ts",
-      "import": "./dist/ro/vat.js",
-      "default": "./dist/ro/vat.js"
+      "types": "./dist/generated/ro/vat.d.ts",
+      "import": "./dist/generated/ro/vat.js",
+      "default": "./dist/generated/ro/vat.js"
     },
     "./rs/pib": {
-      "types": "./dist/rs/pib.d.ts",
-      "import": "./dist/rs/pib.js",
-      "default": "./dist/rs/pib.js"
+      "types": "./dist/generated/rs/pib.d.ts",
+      "import": "./dist/generated/rs/pib.js",
+      "default": "./dist/generated/rs/pib.js"
     },
     "./ru/inn": {
-      "types": "./dist/ru/inn.d.ts",
-      "import": "./dist/ru/inn.js",
-      "default": "./dist/ru/inn.js"
+      "types": "./dist/generated/ru/inn.d.ts",
+      "import": "./dist/generated/ru/inn.js",
+      "default": "./dist/generated/ru/inn.js"
     },
     "./se/orgnr": {
-      "types": "./dist/se/orgnr.d.ts",
-      "import": "./dist/se/orgnr.js",
-      "default": "./dist/se/orgnr.js"
+      "types": "./dist/generated/se/orgnr.d.ts",
+      "import": "./dist/generated/se/orgnr.js",
+      "default": "./dist/generated/se/orgnr.js"
     },
     "./se/personnummer": {
-      "types": "./dist/se/personnummer.d.ts",
-      "import": "./dist/se/personnummer.js",
-      "default": "./dist/se/personnummer.js"
+      "types": "./dist/generated/se/personnummer.d.ts",
+      "import": "./dist/generated/se/personnummer.js",
+      "default": "./dist/generated/se/personnummer.js"
     },
     "./se/vat": {
-      "types": "./dist/se/vat.d.ts",
-      "import": "./dist/se/vat.js",
-      "default": "./dist/se/vat.js"
+      "types": "./dist/generated/se/vat.d.ts",
+      "import": "./dist/generated/se/vat.js",
+      "default": "./dist/generated/se/vat.js"
     },
     "./sg/uen": {
-      "types": "./dist/sg/uen.d.ts",
-      "import": "./dist/sg/uen.js",
-      "default": "./dist/sg/uen.js"
+      "types": "./dist/generated/sg/uen.d.ts",
+      "import": "./dist/generated/sg/uen.js",
+      "default": "./dist/generated/sg/uen.js"
     },
     "./si/emso": {
-      "types": "./dist/si/emso.d.ts",
-      "import": "./dist/si/emso.js",
-      "default": "./dist/si/emso.js"
+      "types": "./dist/generated/si/emso.d.ts",
+      "import": "./dist/generated/si/emso.js",
+      "default": "./dist/generated/si/emso.js"
     },
     "./si/vat": {
-      "types": "./dist/si/vat.d.ts",
-      "import": "./dist/si/vat.js",
-      "default": "./dist/si/vat.js"
+      "types": "./dist/generated/si/vat.d.ts",
+      "import": "./dist/generated/si/vat.js",
+      "default": "./dist/generated/si/vat.js"
     },
     "./sk/dic": {
-      "types": "./dist/sk/dic.d.ts",
-      "import": "./dist/sk/dic.js",
-      "default": "./dist/sk/dic.js"
+      "types": "./dist/generated/sk/dic.d.ts",
+      "import": "./dist/generated/sk/dic.js",
+      "default": "./dist/generated/sk/dic.js"
     },
     "./sk/ico": {
-      "types": "./dist/sk/ico.d.ts",
-      "import": "./dist/sk/ico.js",
-      "default": "./dist/sk/ico.js"
+      "types": "./dist/generated/sk/ico.d.ts",
+      "import": "./dist/generated/sk/ico.js",
+      "default": "./dist/generated/sk/ico.js"
     },
     "./sk/rc": {
-      "types": "./dist/sk/rc.d.ts",
-      "import": "./dist/sk/rc.js",
-      "default": "./dist/sk/rc.js"
+      "types": "./dist/generated/sk/rc.d.ts",
+      "import": "./dist/generated/sk/rc.js",
+      "default": "./dist/generated/sk/rc.js"
     },
     "./th/tin": {
-      "types": "./dist/th/tin.d.ts",
-      "import": "./dist/th/tin.js",
-      "default": "./dist/th/tin.js"
+      "types": "./dist/generated/th/tin.d.ts",
+      "import": "./dist/generated/th/tin.js",
+      "default": "./dist/generated/th/tin.js"
     },
     "./tr/tckimlik": {
-      "types": "./dist/tr/tckimlik.d.ts",
-      "import": "./dist/tr/tckimlik.js",
-      "default": "./dist/tr/tckimlik.js"
+      "types": "./dist/generated/tr/tckimlik.d.ts",
+      "import": "./dist/generated/tr/tckimlik.js",
+      "default": "./dist/generated/tr/tckimlik.js"
     },
     "./tr/vkn": {
-      "types": "./dist/tr/vkn.d.ts",
-      "import": "./dist/tr/vkn.js",
-      "default": "./dist/tr/vkn.js"
+      "types": "./dist/generated/tr/vkn.d.ts",
+      "import": "./dist/generated/tr/vkn.js",
+      "default": "./dist/generated/tr/vkn.js"
     },
     "./tw/ubn": {
-      "types": "./dist/tw/ubn.d.ts",
-      "import": "./dist/tw/ubn.js",
-      "default": "./dist/tw/ubn.js"
+      "types": "./dist/generated/tw/ubn.d.ts",
+      "import": "./dist/generated/tw/ubn.js",
+      "default": "./dist/generated/tw/ubn.js"
     },
     "./ua/edrpou": {
-      "types": "./dist/ua/edrpou.d.ts",
-      "import": "./dist/ua/edrpou.js",
-      "default": "./dist/ua/edrpou.js"
+      "types": "./dist/generated/ua/edrpou.d.ts",
+      "import": "./dist/generated/ua/edrpou.js",
+      "default": "./dist/generated/ua/edrpou.js"
     },
     "./us/ein": {
-      "types": "./dist/us/ein.d.ts",
-      "import": "./dist/us/ein.js",
-      "default": "./dist/us/ein.js"
+      "types": "./dist/generated/us/ein.d.ts",
+      "import": "./dist/generated/us/ein.js",
+      "default": "./dist/generated/us/ein.js"
     },
     "./us/itin": {
-      "types": "./dist/us/itin.d.ts",
-      "import": "./dist/us/itin.js",
-      "default": "./dist/us/itin.js"
+      "types": "./dist/generated/us/itin.d.ts",
+      "import": "./dist/generated/us/itin.js",
+      "default": "./dist/generated/us/itin.js"
     },
     "./us/rtn": {
-      "types": "./dist/us/rtn.d.ts",
-      "import": "./dist/us/rtn.js",
-      "default": "./dist/us/rtn.js"
+      "types": "./dist/generated/us/rtn.d.ts",
+      "import": "./dist/generated/us/rtn.js",
+      "default": "./dist/generated/us/rtn.js"
     },
     "./us/ssn": {
-      "types": "./dist/us/ssn.d.ts",
-      "import": "./dist/us/ssn.js",
-      "default": "./dist/us/ssn.js"
+      "types": "./dist/generated/us/ssn.d.ts",
+      "import": "./dist/generated/us/ssn.js",
+      "default": "./dist/generated/us/ssn.js"
     },
     "./uy/rut": {
-      "types": "./dist/uy/rut.d.ts",
-      "import": "./dist/uy/rut.js",
-      "default": "./dist/uy/rut.js"
+      "types": "./dist/generated/uy/rut.d.ts",
+      "import": "./dist/generated/uy/rut.js",
+      "default": "./dist/generated/uy/rut.js"
     },
     "./ve/rif": {
-      "types": "./dist/ve/rif.d.ts",
-      "import": "./dist/ve/rif.js",
-      "default": "./dist/ve/rif.js"
+      "types": "./dist/generated/ve/rif.d.ts",
+      "import": "./dist/generated/ve/rif.js",
+      "default": "./dist/generated/ve/rif.js"
     },
     "./vn/mst": {
-      "types": "./dist/vn/mst.d.ts",
-      "import": "./dist/vn/mst.js",
-      "default": "./dist/vn/mst.js"
+      "types": "./dist/generated/vn/mst.d.ts",
+      "import": "./dist/generated/vn/mst.js",
+      "default": "./dist/generated/vn/mst.js"
     },
     "./za/idnr": {
-      "types": "./dist/za/idnr.d.ts",
-      "import": "./dist/za/idnr.js",
-      "default": "./dist/za/idnr.js"
+      "types": "./dist/generated/za/idnr.d.ts",
+      "import": "./dist/generated/za/idnr.js",
+      "default": "./dist/generated/za/idnr.js"
     }
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown && node ../../scripts/build-native-node.mjs",
-    "build:js": "tsdown",
+    "build": "bun run build:js && node ../../scripts/build-native-node.mjs",
+    "build:js": "bun build-library.ts",
     "typecheck": "bun check --no-pretty --all --project=tsconfig.json",
     "codegen:check": "bun ../../scripts/generate-public-surface.ts --check"
-  },
-  "devDependencies": {
-    "tsdown": "0.23.8"
   },
   "optionalDependencies": {
     "@stll/stdnum-darwin-arm64": "2.3.2",

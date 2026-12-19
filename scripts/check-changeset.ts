@@ -13,7 +13,7 @@ import { isRecord } from "./json-values";
 
 const BASE_REF = process.env.CHANGESET_BASE_REF ?? "origin/main";
 const RUNTIME_SOURCE_RE =
-  /^(?:packages\/(?:stdnum|stdnum-wasm)\/(?:(?:src|scripts)\/|(?:index\.cjs|registry(?:\.schema)?\.json|tsconfig\.json|tsdown\.config\.ts)$)|crates\/stdnum-(?:core|napi|py|wasm)\/)/;
+  /^(?:packages\/(?:stdnum|stdnum-wasm)\/(?:(?:src|scripts)\/|(?:index\.cjs|registry(?:\.schema)?\.json|tsconfig\.json|build-library\.ts)$)|crates\/stdnum-(?:core|napi|py|wasm)\/)/;
 
 const firstSlash = BASE_REF.indexOf("/");
 const baseRemote = firstSlash === -1 ? "origin" : BASE_REF.slice(0, firstSlash);

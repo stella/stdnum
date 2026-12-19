@@ -764,7 +764,7 @@ const writePackageExports = async (registry: Registry): Promise<void> => {
       (validator) =>
         [
           `./${validator.subpath}`,
-          conditionalExport(validator.subpath),
+          conditionalExport(`generated/${validator.subpath}`),
         ] as const,
     ),
     ["./native", conditionalExport("native")],

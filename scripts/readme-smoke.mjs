@@ -1,5 +1,12 @@
 import { spawnSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
@@ -17,23 +24,15 @@ if (executable.length !== expectedExecutableExamples) {
 
 const temporary = await mkdtemp(join(root, "scripts", ".readme-smoke-"));
 try {
+  // Exercise the same export maps a consumer uses without rewriting examples.
+  const scope = join(temporary, "node_modules", "@stll");
+  await mkdir(scope, { recursive: true });
+  for (const name of ["stdnum", "stdnum-wasm"]) {
+    await symlink(join(root, "packages", name), join(scope, name), "junction");
+  }
   for (const [index, source] of executable.entries()) {
     const path = join(temporary, `example-${String(index)}.ts`);
-    const localSource = source
-      .replaceAll(
-        '"@stll/stdnum/browser"',
-        '"../../packages/stdnum/dist/runtime-browser.js"',
-      )
-      .replaceAll(
-        '"@stll/stdnum-wasm"',
-        '"../../packages/stdnum-wasm/dist/index.js"',
-      )
-      .replaceAll('"@stll/stdnum"', '"../../packages/stdnum/dist/index.js"')
-      .replaceAll(
-        /"@stll\/stdnum\/([^"/]+(?:\/[^"/]+)*)"/gu,
-        '"../../packages/stdnum/dist/$1.js"',
-      );
-    await writeFile(path, localSource);
+    await writeFile(path, source);
     const result = spawnSync("bun", [path], {
       cwd: root,
       encoding: "utf8",

@@ -4,7 +4,7 @@
     "oxlint.config.ts",
     "packages/*/index.cjs",
     "packages/*/index.d.cts",
-    "packages/*/tsdown.config.ts",
+    "packages/*/build-library.ts",
     "packages/native-modules.d.ts"
   ],
   "exclude": ["node_modules"],
