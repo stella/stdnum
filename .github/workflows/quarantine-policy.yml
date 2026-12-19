@@ -15,4 +15,4 @@ jobs:
     if: github.repository == 'stella/stdnum'
     permissions:
       contents: read
-    uses: stella/.github/.github/workflows/quarantine-policy.yml@d6739b9402251cccdad379788bba6cf57d985ab9
+    uses: stella/.github/.github/workflows/quarantine-policy.yml@a4f213c17b1859653b66b5cecb061c02bc8ea656
