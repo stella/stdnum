@@ -1,4 +1,4 @@
-import { library } from "@stll/oxlint-config";
+import { bunRules, bunTestRules, library } from "@stll/oxlint-config";
 import {
   portableSafetyPluginSpecifiers,
   portableSafetyRules,
@@ -6,5 +6,11 @@ import {
 
 export default library({
   jsPlugins: portableSafetyPluginSpecifiers,
-  rules: portableSafetyRules,
+  rules: { ...bunRules, ...portableSafetyRules },
+  overrides: [
+    {
+      files: ["**/*.{test,spec}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}"],
+      rules: { ...bunTestRules, ...portableSafetyRules },
+    },
+  ],
 });

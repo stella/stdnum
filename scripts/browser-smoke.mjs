@@ -160,7 +160,9 @@ try {
       "Content-Type",
       mimeTypes[extname(path)] ?? "application/octet-stream",
     );
-    createReadStream(path).pipe(response);
+    createReadStream(path)
+      .on("error", (error) => response.destroy(error))
+      .pipe(response);
   });
   await new Promise((resolve, reject) => {
     server.once("error", reject);
