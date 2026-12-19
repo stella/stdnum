@@ -73,4 +73,4 @@ For security vulnerabilities, see
 
 ## TypeScript tooling
 
-Type checking uses `bun check --no-pretty --all --project=tsconfig.json` in the root and each package. Editors continue to use the TypeScript language service because Bun has no language server. tsdown generates declaration files with its oxc isolated-declarations generator, so exported values need explicit types; `scripts/generate-public-surface.ts` writes them for the generated modules.
+Type checking uses `bun check --no-pretty --all --project=tsconfig.json` in the root and each package. Editors continue to use the TypeScript language service because Bun has no language server. Bun emits ESM bundles and declarations together. Preserve the conditional runtime import and generated validator subpaths.
