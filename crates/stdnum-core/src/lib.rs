@@ -14,6 +14,7 @@ pub use types::{
   Validator, ValidatorScope,
 };
 
+use std::borrow::Cow;
 use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
 use web_time::{SystemTime, UNIX_EPOCH};
 
@@ -149,11 +150,18 @@ pub fn validate_id(validator: &str, value: &str, input: Option<&str>) -> bool {
   }
 }
 
-fn validator_candidate(value: &str, input: Option<&str>) -> String {
+fn validator_candidate<'a>(
+  value: &'a str,
+  input: Option<&str>,
+) -> Cow<'a, str> {
   match input {
-    Some("digits-only") => decimal_digit_chars(value).collect(),
-    Some("crypto-wallet-candidate") => crypto_wallet_candidate(value),
-    _ => value.to_owned(),
+    Some("digits-only") if !is_ascii_digits(value) => {
+      Cow::Owned(decimal_digit_chars(value).collect())
+    }
+    Some("crypto-wallet-candidate") => {
+      Cow::Borrowed(crypto_wallet_candidate(value))
+    }
+    _ => Cow::Borrowed(value),
   }
 }
 
@@ -453,7 +461,7 @@ fn validate_crypto_wallet(value: &str) -> bool {
     || validate_btc_base58_address(value)
 }
 
-fn crypto_wallet_candidate(value: &str) -> String {
+fn crypto_wallet_candidate(value: &str) -> &str {
   for raw in value.split_whitespace() {
     let candidate = raw.trim_matches(|ch: char| {
       matches!(
@@ -462,21 +470,26 @@ fn crypto_wallet_candidate(value: &str) -> String {
       )
     });
     if crypto_candidate_shape(candidate) {
-      return candidate.to_owned();
+      return candidate;
     }
   }
-  value.trim().to_owned()
+  value.trim()
 }
 
 fn crypto_candidate_shape(value: &str) -> bool {
-  let lower = value.to_lowercase();
-  (lower.starts_with("0x") && value.len() == 42)
-    || (value.len() >= BTC_BASE58_MIN_LENGTH
-      && value.len() <= BTC_BASE58_MAX_LENGTH
+  if starts_with_ignore_ascii_case(value, "bc1") {
+    // Preserve the folded byte length even for non-ASCII candidates.
+    let len = if value.is_ascii() {
+      value.len()
+    } else {
+      value.to_lowercase().len()
+    };
+    return (BECH32_MIN_DATA_LENGTH..=BECH32_MAX_DATA_LENGTH)
+      .contains(&len.saturating_sub(3));
+  }
+  (value.len() == 42 && starts_with_ignore_ascii_case(value, "0x"))
+    || ((BTC_BASE58_MIN_LENGTH..=BTC_BASE58_MAX_LENGTH).contains(&value.len())
       && value.starts_with(['1', '3']))
-    || (lower.starts_with("bc1")
-      && lower.len().saturating_sub(3) >= BECH32_MIN_DATA_LENGTH
-      && lower.len().saturating_sub(3) <= BECH32_MAX_DATA_LENGTH)
 }
 
 fn validate_eth_address(value: &str) -> bool {

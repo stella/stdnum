@@ -26,7 +26,11 @@ proptest! {
   #[test]
   fn validate_id_with_input_hint_never_panics(
     value in ".*",
-    input in proptest::option::of(".*"),
+    input in prop_oneof![
+      Just(Some("digits-only".to_owned())),
+      Just(Some("crypto-wallet-candidate".to_owned())),
+      proptest::option::of(".*"),
+    ],
   ) {
     for id in supported_validator_ids() {
       let _ = validate_id(id, &value, input.as_deref());

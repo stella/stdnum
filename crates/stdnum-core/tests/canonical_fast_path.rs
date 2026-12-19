@@ -2,8 +2,9 @@ use std::{alloc::System, hint::black_box};
 
 use stats_alloc::{INSTRUMENTED_SYSTEM, Region, StatsAlloc};
 use stella_stdnum_core::{
-  CanonicalValidation, ValidationResult, validator,
-  validators::{at, be, ch, cz, de, fr, global, pl, sk},
+  CanonicalValidation, ValidationResult, validate_id, validate_named_id,
+  validator,
+  validators::{at, be, ch, crypto, cz, de, fr, global, pl, sk},
 };
 
 #[global_allocator]
@@ -164,6 +165,15 @@ fn canonical_validation_invariants() {
         "{id} canonical validation allocated bytes"
       );
 
+      let allocations = Region::new(GLOBAL);
+      let valid = validate_named_id(black_box(id), black_box(value));
+      let allocations = allocations.change();
+      assert!(valid, "{id}");
+      assert_eq!(
+        allocations.allocations, 0,
+        "{id} named validation allocated"
+      );
+
       for padded in [format!(" {value}"), format!("{value} ")] {
         assert_eq!(
           validator.validate_canonical(&padded),
@@ -177,6 +187,7 @@ fn canonical_validation_invariants() {
       }
     }
   }
+  hinted_validation_invariants();
   let fixtures = [
     ("br.cpf", "390.533.447-05", "39053344705"),
     ("cl.rut", "76.086.428-5", "760864285"),
@@ -231,5 +242,42 @@ fn canonical_validation_invariants() {
     assert_eq!(allocations.allocations, 0, "{code:04} allocated");
     assert_eq!(allocations.reallocations, 0, "{code:04} reallocated");
     assert_eq!(allocations.bytes_allocated, 0, "{code:04} allocated bytes");
+  }
+}
+
+fn hinted_validation_invariants() {
+  for hint in ["digits-only", "unknown"] {
+    let allocations = Region::new(GLOBAL);
+    let valid =
+      validate_id("br.cpf", black_box("39053344705"), Some(black_box(hint)));
+    let allocations = allocations.change();
+    assert!(valid, "{hint}");
+    assert_eq!(allocations.allocations, 0, "{hint} allocated");
+  }
+  // Wallet validation itself allocates. Extracting a token from surrounding
+  // prose should add no work for the allocator.
+  for &address in crypto::wallet::VALIDATOR.examples() {
+    let text = format!("Peněženka: ({address}).");
+    let direct = Region::new(GLOBAL);
+    let valid = validate_named_id("crypto.wallet", black_box(address));
+    let direct = direct.change();
+    assert!(valid, "expected a valid standalone wallet address");
+
+    let hinted = Region::new(GLOBAL);
+    let valid = validate_id(
+      "crypto.wallet",
+      black_box(&text),
+      Some("crypto-wallet-candidate"),
+    );
+    let hinted = hinted.change();
+    assert!(valid, "expected to extract the wallet address");
+    assert_eq!(
+      hinted.allocations, direct.allocations,
+      "wallet extraction allocated"
+    );
+    assert_eq!(
+      hinted.bytes_allocated, direct.bytes_allocated,
+      "wallet extraction allocated extra bytes"
+    );
   }
 }
