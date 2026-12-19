@@ -90,7 +90,7 @@ describe("release workflow semantics", () => {
       ...job("github-release").matchAll(
         /^      ([A-Z][A-Z0-9_]+):\s+\$\{\{ secrets\.\1 \}\}$/gm,
       ),
-    ].map((match) => match[1]);
+    ].map((match) => match[1] ?? "");
     expect(forwardedSecrets.toSorted(byName)).toEqual([
       "RELEASE_APP_ID",
       "RELEASE_APP_PRIVATE_KEY",

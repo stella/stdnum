@@ -13,6 +13,8 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
+import { readJsonRecord } from "./json-values";
+
 type Scope = "country" | "global";
 type EntityType = "person" | "company" | "any";
 type ParseKind = "birthDate" | "person" | null;
@@ -745,11 +747,8 @@ const conditionalExport = (output: string) => ({
 
 const writePackageExports = async (registry: Registry): Promise<void> => {
   const path = join(PACKAGE_ROOT, "package.json");
-  const manifest = JSON.parse(await readFile(path, "utf8")) as Record<
-    string,
-    unknown
-  >;
-  manifest.imports = {
+  const manifest = readJsonRecord(path);
+  manifest["imports"] = {
     "#stdnum-runtime": {
       browser: "./dist/runtime-browser.js",
       default: "./dist/runtime.js",
@@ -774,7 +773,7 @@ const writePackageExports = async (registry: Registry): Promise<void> => {
     ["./patterns", conditionalExport("patterns")],
     ["./registry.json", "./registry.json"],
   ]);
-  manifest.exports = Object.fromEntries([
+  manifest["exports"] = Object.fromEntries([
     ...pinned,
     ...[...rest].sort(([left], [right]) => left.localeCompare(right)),
   ]);

@@ -63,8 +63,6 @@ import type { Validator } from "../packages/stdnum/src/types";
 
 type Discovered = {
   key: string;
-  country?: string;
-  entityType: string;
   validator: Validator;
 };
 
@@ -86,16 +84,13 @@ const discover = (): Discovered[] => {
         // Top-level generated exports are the global validators; country
         // validators live one level down in their country namespace.
         key: ns,
-        entityType: mod.entityType,
         validator: mod,
       });
     } else if (typeof mod === "object") {
-      for (const [k, v] of Object.entries(mod as Record<string, unknown>)) {
+      for (const [k, v] of Object.entries(mod)) {
         if (isValidator(v)) {
           result.push({
             key: `${ns}.${k}`,
-            country: v.scope === "country" ? v.country : undefined,
-            entityType: v.entityType,
             validator: v,
           });
         }
@@ -238,16 +233,16 @@ const bgEgnShape = validDateParts(1800, 2099).chain(({ year, month, day }) =>
 );
 
 const eeIkShape = validDateParts(1800, 2099).chain(({ year, month, day }) => {
-  let genderDigits = [3, 4] as const;
-  if (year < 1900) {
-    genderDigits = [1, 2] as const;
-  } else if (year >= 2000) {
-    genderDigits = [5, 6] as const;
-  }
+  const genderDigits =
+    year < 1900
+      ? fc.constantFrom(1, 2)
+      : year >= 2000
+        ? fc.constantFrom(5, 6)
+        : fc.constantFrom(3, 4);
 
   return fc
     .tuple(
-      fc.constantFrom(...genderDigits),
+      genderDigits,
       fc.integer({ min: 0, max: 999 }),
       fc.integer({ min: 0, max: 9 }),
     )
@@ -1004,25 +999,28 @@ const PHP_TIN: Record<string, string> = {
 
 // ─── Oracle entry type ──────────────────────
 
+// An absent third-party verdict remains a disagreement, even for invalid input.
+type OracleVerdict = boolean | undefined;
+
 type OracleEntry = {
   name: string;
   source: string;
   key: string;
   tier: OracleMode;
-  validate: (vals: string[]) => boolean[] | null;
+  validate: (vals: string[]) => OracleVerdict[] | null;
 };
 
 const MODE = (() => {
   const arg = process.argv.find((v) => v.startsWith("--mode="));
   const value =
-    arg?.slice("--mode=".length) ?? process.env.ORACLE_MODE ?? "gate";
+    arg?.slice("--mode=".length) ?? process.env["ORACLE_MODE"] ?? "gate";
   return value === "survey" ? "survey" : "gate";
 })();
 
-const BASE_SEED = Number(process.env.ORACLE_SEED ?? "1337");
+const BASE_SEED = Number(process.env["ORACLE_SEED"] ?? "1337");
 
 const shouldFailOnDisagreements =
-  MODE === "gate" || process.env.ORACLE_FAIL_ON_DISAGREEMENTS === "1";
+  MODE === "gate" || process.env["ORACLE_FAIL_ON_DISAGREEMENTS"] === "1";
 
 const SURVEY_ONLY_SOURCES = new Set([
   "valvat",
@@ -1275,7 +1273,7 @@ const buildOracles = (): OracleEntry[] => {
     source: "ibantools",
     key: "iban",
     tier: tierFor("ibantools", "iban"),
-    validate: (v) => v.map(isValidIBAN),
+    validate: (v) => v.map((value) => isValidIBAN(value)),
   });
   e.push({
     name: "iban (vs iban.js)",
@@ -1384,13 +1382,13 @@ const inferCheckDigitPositions = (v: Validator): number[] => {
 
 // ─── Runner ─────────────────────────────────
 
-const NUM = Number(process.env.ORACLE_SAMPLES ?? "10000");
+const NUM = Number(process.env["ORACLE_SAMPLES"] ?? "10000");
 
 const compare = (
   label: string,
   vals: readonly string[],
   ts: readonly boolean[],
-  oracle: readonly boolean[],
+  oracle: readonly OracleVerdict[],
 ): number => {
   let dis = 0;
   const ex: string[] = [];
@@ -1470,8 +1468,9 @@ const run = () => {
     console.log(`\nCheck-digit mutation testing\n`);
     for (const d of validators) {
       const checkDigitPositions = inferCheckDigitPositions(d.validator);
-      if (checkDigitPositions.length !== 1) continue;
       const [checkDigitPosition] = checkDigitPositions;
+      if (checkDigitPosition === undefined || checkDigitPositions.length !== 1)
+        continue;
       const arb = arbFor(d.key, d.validator);
       const cands = fc.sample(arb, {
         numRuns: Math.min(NUM, 2000),

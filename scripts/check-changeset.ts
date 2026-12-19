@@ -11,7 +11,7 @@ import {
 } from "./changeset-policy";
 import { isRecord } from "./json-values";
 
-const BASE_REF = process.env.CHANGESET_BASE_REF ?? "origin/main";
+const BASE_REF = process.env["CHANGESET_BASE_REF"] ?? "origin/main";
 const RUNTIME_SOURCE_RE =
   /^(?:packages\/(?:stdnum|stdnum-wasm)\/(?:(?:src|scripts)\/|(?:index\.cjs|registry(?:\.schema)?\.json|tsconfig\.json|build-library\.ts)$)|crates\/stdnum-(?:core|napi|py|wasm)\/)/;
 
@@ -20,10 +20,10 @@ const baseRemote = firstSlash === -1 ? "origin" : BASE_REF.slice(0, firstSlash);
 const baseBranch =
   firstSlash === -1 ? BASE_REF : BASE_REF.slice(firstSlash + 1);
 const expectedVersionBranch = `changeset-release/${baseBranch}`;
-const headRef = process.env.CHANGESET_HEAD_REF ?? "";
-const repository = process.env.CHANGESET_REPOSITORY ?? "";
-const headRepository = process.env.CHANGESET_HEAD_REPOSITORY ?? "";
-const prAuthor = process.env.CHANGESET_PR_AUTHOR ?? "";
+const headRef = process.env["CHANGESET_HEAD_REF"] ?? "";
+const repository = process.env["CHANGESET_REPOSITORY"] ?? "";
+const headRepository = process.env["CHANGESET_HEAD_REPOSITORY"] ?? "";
+const prAuthor = process.env["CHANGESET_PR_AUTHOR"] ?? "";
 const VERSION_PR_AUTHOR = "stella-provenance-updater[bot]";
 
 await $`git fetch --no-tags ${baseRemote} ${baseBranch}`.nothrow().quiet();
@@ -78,8 +78,8 @@ const manifestAffectsPublishedRuntime = async (
 
   // Development-only dependencies do not change the published package. All
   // other manifest fields remain release-significant.
-  delete before.devDependencies;
-  delete after.devDependencies;
+  delete before["devDependencies"];
+  delete after["devDependencies"];
   return JSON.stringify(before) !== JSON.stringify(after);
 };
 
