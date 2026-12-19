@@ -12,6 +12,12 @@
       "path": ["alias", "ci-test"],
       "value": "nextest run --workspace --all-features --locked --cargo-profile ci",
       "reason": "Run isolated nextest cases with the CI profile. The separate ci-test-doc alias covers doctests."
+    },
+    {
+      "file": "clippy.toml",
+      "path": ["avoid-breaking-exported-api"],
+      "value": true,
+      "reason": "Preserve the public validation error variants and the by-value Validator::new signature."
     }
   ]
 }
