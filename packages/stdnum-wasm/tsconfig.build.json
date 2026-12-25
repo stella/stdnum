@@ -1,8 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "lib": ["ESNext", "DOM"],
-    "paths": {}
+    "lib": ["ESNext", "DOM"]
   },
   "include": ["src/**/*.ts"]
 }
