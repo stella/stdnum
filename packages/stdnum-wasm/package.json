@@ -37,7 +37,7 @@
   },
   "scripts": {
     "build": "bun ../../scripts/build-wasm.mjs && bun run build:js",
-    "build:js": "rm -rf dist && bun build src/index.ts --target=browser --packages=external --outdir=dist --sourcemap=linked --dts --tsconfig-override=tsconfig.build.json",
+    "build:js": "rm -rf dist && bun build src/index.ts --target=browser --outdir=dist --sourcemap=linked --dts --tsconfig-override=tsconfig.build.json",
     "typecheck": "bun check -i --no-pretty --all --project=tsconfig.json"
   },
   "devDependencies": {
