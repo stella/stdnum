@@ -1,6 +1,6 @@
 {
   "name": "@stll/stdnum-wasm",
-  "version": "2.3.3",
+  "version": "2.3.4",
   "description": "Standard identifier validation for browsers via WebAssembly",
   "homepage": "https://github.com/stella/stdnum",
   "license": "Apache-2.0",
@@ -11,23 +11,14 @@
   "files": [
     "NOTICE",
     "dist",
+    "!dist/**/*.aot.ts",
     "native"
   ],
   "type": "module",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
-  "compilerOptions": {
-    "strict": true,
-    "exactOptionalPropertyTypes": true,
-    "noUncheckedIndexedAccess": true,
-    "lib": [
-      "esnext",
-      "dom"
-    ]
-  },
   "exports": {
     ".": {
-      "aot": "./dist/index.aot.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
@@ -37,7 +28,7 @@
   },
   "scripts": {
     "build": "bun ../../scripts/build-wasm.mjs && bun run build:js",
-    "build:js": "rm -rf dist && bun build src/index.ts --target=browser --packages=external --outdir=dist --sourcemap=linked --dts --tsconfig-override=tsconfig.build.json",
+    "build:js": "rm -rf dist && bun build src/index.ts --target=browser --outdir=dist --sourcemap=linked --dts --tsconfig-override=tsconfig.build.json",
     "typecheck": "bun check -i --no-pretty --all --project=tsconfig.json"
   },
   "devDependencies": {

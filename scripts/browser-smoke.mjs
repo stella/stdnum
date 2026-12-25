@@ -230,7 +230,7 @@ function packLibrary(name, destination) {
   );
   for (const entry of Object.values(exports)) {
     if (typeof entry === "string") continue;
-    for (const target of [entry.aot, entry.types, entry.import]) {
+    for (const target of Object.values(entry)) {
       if (!files.has(target.slice(2))) {
         throw new Error(`${name} tarball omitted ${target}`);
       }
