@@ -1,5 +1,11 @@
 # @stll/stdnum-wasm
 
+## 2.3.4
+
+### Patch Changes
+
+- [#358](https://github.com/stella/stdnum/pull/358) [`6eff35a`](https://github.com/stella/stdnum/commit/6eff35a7bc2aacc1b537dcd13268b8ef3af5cfd4) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Bundle the native binding contract into the WebAssembly package, so browser initialization resolves under isolated installs. The browser package no longer ships an `aot` source.
+
 ## 2.3.3
 
 ### Patch Changes
