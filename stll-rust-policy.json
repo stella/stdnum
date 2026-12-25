@@ -1,5 +1,5 @@
 {
-  "kind": "workspace",
+  "kind": "repository",
   "testRunner": "nextest",
   "exceptions": [
     {
@@ -7,6 +7,18 @@
       "path": ["avoid-breaking-exported-api"],
       "value": true,
       "reason": "Preserve the public validation error variants and the by-value Validator::new signature."
+    },
+    {
+      "file": "fuzz/Cargo.toml",
+      "path": ["profile", "release", "strip"],
+      "value": "none",
+      "reason": "Keep the debug information that symbolizes fuzzing crashes."
+    },
+    {
+      "file": "crates/stdnum-wasm-size-fixture/Cargo.toml",
+      "path": ["profile", "release", "panic"],
+      "value": "abort",
+      "reason": "Measure the release profile that size-constrained WebAssembly consumers use."
     }
   ]
 }

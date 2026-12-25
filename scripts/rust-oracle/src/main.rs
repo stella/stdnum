@@ -1,28 +1,24 @@
-use std::io::{self, Read};
+use std::error::Error;
+use std::io::{self, Read, Write};
 use std::str::FromStr;
 
-fn main() {
-    let args: Vec<String> = std::env::args().collect();
-    if args.len() < 2 {
-        eprintln!("Usage: stdnum-oracle <format>");
-        std::process::exit(1);
-    }
-    let format = &args[1];
+fn main() -> Result<(), Box<dyn Error>> {
+  let format = std::env::args()
+    .nth(1)
+    .ok_or("Usage: stdnum-oracle <format>")?;
+  let is_valid: fn(&str) -> bool = match format.as_str() {
+    "iban" => |value| iban::Iban::from_str(value).is_ok(),
+    "luhn" => |value| luhn::valid(value),
+    _ => return Err(format!("Unknown format: {format}").into()),
+  };
 
-    let mut input = String::new();
-    io::stdin().read_to_string(&mut input).unwrap();
-    let values: Vec<String> =
-        serde_json::from_str(&input).unwrap();
+  let mut input = String::new();
+  io::stdin().read_to_string(&mut input)?;
+  let values: Vec<String> = serde_json::from_str(&input)?;
 
-    for value in &values {
-        let valid = match format.as_str() {
-            "iban" => iban::Iban::from_str(value).is_ok(),
-            "luhn" => luhn::valid(value),
-            _ => {
-                eprintln!("Unknown format: {format}");
-                std::process::exit(1);
-            }
-        };
-        println!("{}", if valid { "1" } else { "0" });
-    }
+  let mut output = io::stdout().lock();
+  for value in &values {
+    writeln!(output, "{}", u8::from(is_valid(value)))?;
+  }
+  Ok(())
 }
