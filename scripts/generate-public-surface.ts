@@ -750,7 +750,11 @@ const writePackageExports = async (registry: Registry): Promise<void> => {
   const manifest = readJsonRecord(path);
   manifest["imports"] = {
     "#stdnum-runtime": {
-      browser: "./dist/runtime-browser.js",
+      browser: {
+        aot: "./dist/runtime-browser.aot.ts",
+        default: "./dist/runtime-browser.js",
+      },
+      aot: "./dist/runtime.aot.ts",
       default: "./dist/runtime.js",
     },
   };

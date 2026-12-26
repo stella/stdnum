@@ -21,7 +21,11 @@
   "types": "dist/index.d.ts",
   "imports": {
     "#stdnum-runtime": {
-      "browser": "./dist/runtime-browser.js",
+      "browser": {
+        "aot": "./dist/runtime-browser.aot.ts",
+        "default": "./dist/runtime-browser.js"
+      },
+      "aot": "./dist/runtime.aot.ts",
       "default": "./dist/runtime.js"
     }
   },
