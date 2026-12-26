@@ -1,5 +1,11 @@
 # @stll/stdnum
 
+## 2.3.5
+
+### Patch Changes
+
+- [#361](https://github.com/stella/stdnum/pull/361) [`b7556b7`](https://github.com/stella/stdnum/commit/b7556b7e816e02c2331841fe53eb19d69518079f) Thanks [@jan-kubica](https://github.com/jan-kubica)! - Resolve the shared runtime to its typed source in Bun AOT builds.
+
 ## 2.3.4
 
 No changes in this release.

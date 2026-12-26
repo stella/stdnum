@@ -1,6 +1,6 @@
 {
   "name": "@stll/stdnum",
-  "version": "2.3.4",
+  "version": "2.3.5",
   "description": "Standard identifier validation backed by a single Rust core",
   "homepage": "https://github.com/stella/stdnum",
   "license": "Apache-2.0",
@@ -1149,11 +1149,11 @@
     "codegen:check": "bun ../../scripts/generate-public-surface.ts --check"
   },
   "optionalDependencies": {
-    "@stll/stdnum-darwin-arm64": "2.3.4",
-    "@stll/stdnum-darwin-x64": "2.3.4",
-    "@stll/stdnum-linux-arm64-gnu": "2.3.4",
-    "@stll/stdnum-linux-x64-gnu": "2.3.4",
-    "@stll/stdnum-wasm": "2.3.4",
-    "@stll/stdnum-win32-x64-msvc": "2.3.4"
+    "@stll/stdnum-darwin-arm64": "2.3.5",
+    "@stll/stdnum-darwin-x64": "2.3.5",
+    "@stll/stdnum-linux-arm64-gnu": "2.3.5",
+    "@stll/stdnum-linux-x64-gnu": "2.3.5",
+    "@stll/stdnum-wasm": "2.3.5",
+    "@stll/stdnum-win32-x64-msvc": "2.3.5"
   }
 }
