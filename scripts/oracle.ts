@@ -18,7 +18,7 @@
  */
 
 import { isValidCnpj, isValidCpf } from "@brazilian-utils/brazilian-utils";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import IBAN from "iban";
 import { isValidIBAN } from "ibantools";
 import {
@@ -1408,7 +1408,7 @@ const compare = (
   return dis;
 };
 
-const run = () => {
+const run = async () => {
   const validators = discover();
   const byKey = new Map(validators.map((d) => [d.key, d]));
   const allOracles = buildOracles();
@@ -1441,7 +1441,7 @@ const run = () => {
       const d = byKey.get(entry.key);
       if (!d) continue;
       const arb = arbFor(d.key, d.validator);
-      const vals = fc.sample(arb, {
+      const vals = await fc.sample(arb, {
         numRuns: NUM,
         seed: seedFor(`oracle:${entry.name}`),
       });
@@ -1467,7 +1467,7 @@ const run = () => {
       if (checkDigitPosition === undefined || checkDigitPositions.length !== 1)
         continue;
       const arb = arbFor(d.key, d.validator);
-      const cands = fc.sample(arb, {
+      const cands = await fc.sample(arb, {
         numRuns: Math.min(NUM, 2000),
         seed: seedFor(`mutants:${d.key}`),
       });
@@ -1515,4 +1515,4 @@ const run = () => {
   process.exit(shouldFailOnDisagreements && failures > 0 ? 1 : 0);
 };
 
-run();
+await run();
