@@ -1,5 +1,9 @@
 # @stll/stdnum-darwin-arm64
 
+## 2.3.5
+
+No changes in this release.
+
 ## 2.3.4
 
 No changes in this release.
