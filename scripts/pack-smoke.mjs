@@ -123,6 +123,12 @@ try {
       throw new Error(`Compiled consumer omitted ${target}`);
     }
   }
+  const untyped = inputs.filter((file) =>
+    /@stll\/stdnum\/dist\/.*\.js$/u.test(file),
+  );
+  if (untyped.length > 0) {
+    throw new Error(`Compiled consumer loaded untyped ${untyped.join(", ")}`);
+  }
   execFileSync(join(consumerRoot, binary), [], {
     cwd: consumerRoot,
     stdio: "inherit",
