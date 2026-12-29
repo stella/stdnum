@@ -11,7 +11,6 @@
 | vp    | validate-polish        | TypeScript | MIT        | PL          | 3       | JS oracle               |
 | it    | ibantools              | TypeScript | MIT        | Intl        | 1       | JS oracle               |
 | ib    | iban.js                | JavaScript | ISC        | Intl        | 1       | JS oracle               |
-| lu    | luhn / fast-luhn       | JavaScript | MIT        | Intl        | 1       | JS oracle               |
 | php   | loophp/tin             | PHP        | MIT        | EU-27       | 27      | PHP oracle              |
 | rb    | social_security_number | Ruby       | MIT        | ~20         | ~25     | Ruby oracle             |
 | vv    | valvat                 | Ruby       | MIT        | EU+UK       | ~30     | Ruby oracle             |
