@@ -282,7 +282,7 @@ jobs:
       - run: bun run codegen:check
       - run: bun run smoke:native
       - run: bun run build:wasm
-      - uses: stella/.github/.github/actions/npm-declared-imports@3696140ee165bd795c038c15e48d33806a8856ac
+      - uses: stella/.github/.github/actions/npm-declared-imports@6bc4fa5aed484467e7fbfcb3921b6a80bdd6846e
         with:
           packages: |
             packages/stdnum
